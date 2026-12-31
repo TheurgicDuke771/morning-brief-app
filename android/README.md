@@ -6,6 +6,7 @@ Kotlin and Jetpack Compose.
 |---|---|---|---|
 | `:core` | pure logic: dedup, ranking, learning, issue rules | Kotlin/JVM | started |
 | `:data`, `:ml` | data and model modules | Kotlin/JVM | milestones 2 and 4 |
+| `:store` | Room and settings | Kotlin Multiplatform (Android, desktop) | milestone 2 (needs the Android SDK) |
 | `:platform` | Keystore, WorkManager, MediaStore | Android library | milestone 2 |
 | `:app` | Compose UI | Android app | milestone 3 (needs the Android SDK) |
 
