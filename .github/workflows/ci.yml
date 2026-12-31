@@ -32,7 +32,8 @@ jobs:
           if [ "$EVENT" = "pull_request" ]; then
             files=$(git diff --name-only "origin/$BASE_REF...HEAD")
           else
-            files="apple/ android/ tools/"
+            # One path per line: the area checks below match at the start of a line.
+            files=$(printf '%s\n' apple/ android/ tools/)
           fi
           echo "$files"
           shared='^(spec/|\.github/workflows/ci\.yml$)'
