@@ -26,5 +26,6 @@ xcodebuild build -project MorningBrief.xcodeproj -scheme MorningBriefMac -destin
 - **Files:** Xcode follows the `MorningBrief/` folder, so a new Swift file joins both apps without a change to the project file. Use `#if os(macOS)` for small differences.
 - **Signing:** neither build needs an Apple account. To run on a real iPhone or iPad, choose your own team in Xcode, and don't commit that change.
 - **Warnings** in the app code are errors.
+- **App icon:** `MorningBrief/AppIcon.icon`, which opens in Icon Composer (part of Xcode). Three drawings in layers, with light and dark colours. The letters are outlines from the masthead's font, UnifrakturCook.
 
 `BriefCore` builds with the Swift command-line tools. The app targets need Xcode 27.
