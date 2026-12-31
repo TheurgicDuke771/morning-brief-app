@@ -48,7 +48,7 @@ Generated files (anything with a "generated, do not edit" header) are never edit
 - Branch from `main`, keep branches short-lived, squash merge.
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) with a scope: `feat(apple):`, `fix(android):`, `feat(spec):`, `chore(tools):`, `docs:`.
 - Fill in the PR template: feature ID, whether `spec/` changed, and whether the other app needs the same change.
-- A PR merges when every CI job it triggers is green.
+- A PR merges when the `ci-ok` check is green and a maintainer other than the author has approved it after its last push. `main` accepts no direct pushes.
 
 ## AI-assisted contributions
 

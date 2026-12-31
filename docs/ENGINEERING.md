@@ -189,7 +189,22 @@ Which jobs run depends on which paths changed. Any change under `spec/` runs bot
 
 The repo is public, so GitHub's standard runners, including macOS, are free. The Apple jobs stay path-filtered anyway, to keep PR checks fast.
 
-**Merging:** `main` is protected. A PR merges only when every job it triggered is green and the branch is up to date. Squash merge only.
+**One required check.** All jobs live in one workflow, `.github/workflows/ci.yml`. A `changes` job decides which areas a PR touches, and a final `ci-ok` job passes only if every other job passed or was skipped. Branch protection requires `ci-ok` alone. A workflow that is skipped by a path filter never reports a status, which would leave a required check waiting forever; this design avoids that.
+
+**Merging:** `main` is protected by the ruleset in `.github/rulesets/main.json`:
+- changes reach `main` only through a pull request; no direct pushes, force pushes or deletion;
+- one approval from a code owner other than the author (`.github/CODEOWNERS` lists both maintainers), given after the last push, so new commits need a fresh approval;
+- all review threads resolved;
+- `ci-ok` green on a branch that is up to date with `main`;
+- squash merge only, so history stays linear;
+- no bypass, for anyone, including admins.
+
+The ruleset is stored in the repo so it's reviewed like code. Apply or update it with:
+
+```sh
+gh api repos/{owner}/{repo}/rulesets --method POST --input .github/rulesets/main.json
+# later changes: PUT repos/{owner}/{repo}/rulesets/<id> with the same file
+```
 
 ## Releases (CD)
 
@@ -268,7 +283,7 @@ Release builds are signed only in CI, never on a laptop. The signing workflow ru
   - whether `spec/` changed;
   - whether the other platform needs the same change, and if so its issue link;
   - whether screenshots for UI changes are attached.
-- **Review:** if you're working alone, CI is the reviewer of record, and a self-review against the template is required. An automated code review on each PR is a useful second pair of eyes.
+- **Review:** every PR needs an approval from the other maintainer (see "Merging"). An automated code review on each PR is a useful extra pair of eyes, not a replacement.
 - **Decision records:** each significant decision gets a short record in `docs/adr/`. Start with the decisions already in PLAN.md: two native apps, ONNX Runtime, no server, curated models only.
 
 ## Working with Claude in this repo
