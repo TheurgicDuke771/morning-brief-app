@@ -94,6 +94,12 @@
   platforms: [apple, android]
   status: {apple: planned, android: planned}
 
+- id: F-016
+  name: Article font setting (Paper or System)
+  fixtures: []                 # display only: covered by each app's screenshot tests
+  platforms: [apple, android]
+  status: {apple: planned, android: planned}
+
 - id: F-101
   name: Mac three-column layout
   fixtures: []
