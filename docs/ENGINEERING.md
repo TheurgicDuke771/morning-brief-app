@@ -15,7 +15,7 @@ The product plan is in [PLAN.md](PLAN.md). This document covers how the code is 
 ## Repo layout
 
 ```
-apple/        one Xcode project: iOS and macOS app targets
+apple/        one Xcode project: iOS (iPhone and iPad) and macOS app targets
   BriefCore/    Swift package: pure logic, no UI, no network, no disk
 android/      Gradle project
   core/         pure Kotlin/JVM module: same logic, same rule
@@ -39,12 +39,12 @@ CLAUDE.md     imports AGENTS.md, plus Claude-specific notes
 
 The rule: use the platform's own option where there is one. Where a choice isn't the platform's own, or there were real alternatives, the reason is in the cell. **NA** means not applicable. Windows and Linux are v2.
 
-| Area | iPhone | Mac | Android | Windows (v2) | Linux (v2) | Development |
+| Area | iPhone and iPad | Mac | Android | Windows (v2) | Linux (v2) | Development |
 |---|---|---|---|---|---|---|
 | Language | Swift 6.4 | Swift 6.4 | Kotlin 2.5 | Kotlin: reuses Android's code | Kotlin: reuses Android's code | Python 3.13: the newest version every model tool supports |
 | Build tools | Xcode 27, Swift packages | Xcode 27, Swift packages | Android Studio, Gradle, JDK 25 (LTS); compiled code targets Java 17, so newer library calls that phones lack don't compile | Gradle, Compose Multiplatform | Gradle, Compose Multiplatform | uv: one tool for Python, libraries and the lock file |
-| Minimum OS | iOS 26: first with Liquid Glass, so no second design | macOS 26: same reason; also the last release for Intel Macs | Android 10 (API 29): saves PDFs to Downloads with no permission | decided in v2 | decided in v2 | NA |
-| UI | SwiftUI, Liquid Glass | SwiftUI, Liquid Glass, three columns | Jetpack Compose, Material 3 Expressive | Compose, styled like Fluent: WinUI 3 would mean a third copy of the logic | Compose, styled like GNOME: GTK would mean another copy of the logic | NA |
+| Minimum OS | iOS and iPadOS 26: first with Liquid Glass, so no second design | macOS 26: same reason; also the last release for Intel Macs | Android 10 (API 29): saves PDFs to Downloads with no permission | decided in v2 | decided in v2 | NA |
+| UI | SwiftUI, Liquid Glass; three columns on a wide iPad | SwiftUI, Liquid Glass, three columns | Jetpack Compose, Material 3 Expressive | Compose, styled like Fluent: WinUI 3 would mean a third copy of the logic | Compose, styled like GNOME: GTK would mean another copy of the logic | NA |
 | App state | Observation | Observation | ViewModel, StateFlow, coroutines | StateFlow, coroutines | StateFlow, coroutines | NA |
 | Wiring | hand-written `AppContainer`, SwiftUI environment | same as iPhone | hand-written `AppContainer`: a dozen services don't need Hilt, which also can't be used in the JVM modules | same as Android | same as Android | NA |
 | Networking | URLSession | URLSession | OkHttp: `HttpURLConnection` is clumsy; OkHttp runs in the JVM modules too | OkHttp | OkHttp | NA |
@@ -105,7 +105,7 @@ The two apps never open each other's database, so they share a description of th
   since: 1.2.0
 ```
 
-A platform-only feature lists one platform: for example the Mac three-column layout, or Android's Material You opt-out. Everything else lists both.
+A platform-only feature lists one platform: for example the Mac and iPad three-column layout, or Android's Material You opt-out. Everything else lists both.
 
 ### The life of a feature
 
@@ -236,7 +236,7 @@ Which jobs run depends on which paths changed. Any change under `spec/` runs bot
 | spec | `spec/`, `tools/` | Linux | check JSON against schemas, regenerate code and diff, check the feature registry, run Python tests |
 | servers | `tools/servers/` and the code that fills it | Linux | start and fill the Docker test servers, read them back through their APIs |
 | apple-core | `apple/BriefCore`, `spec/` | macOS | `swift test` (logic and shared test cases) |
-| apple-app | `apple/`, `spec/` | macOS | lint, build iOS and macOS, unit and snapshot tests |
+| apple-app | `apple/`, `spec/` | macOS with Xcode 27 | build iOS and macOS; later also lint, unit and snapshot tests |
 | apple-data | `apple/` data module, `spec/` | Linux | build on Linux, client tests against the Docker servers |
 | android-core | `android/core`, `spec/` | Linux | JVM tests (logic and shared test cases) |
 | android-app | `android/`, `spec/` | Linux | lint, unit and snapshot tests, build the app bundle, client tests against Docker |
@@ -272,7 +272,7 @@ gh api repos/{owner}/{repo}/rulesets --method POST --input .github/rulesets/main
 The apps aren't in any app store. Every release is a set of files on a GitHub Release in this repo, built and signed by CI.
 
 **One version for all platforms.**
-- Android, macOS and iPhone share one version number, for example 1.4.0, and the release notes are generated from the same commits.
+- Android, macOS and the iPhone and iPad app share one version number, for example 1.4.0, and the release notes are generated from the same commits.
 - Build numbers come from the CI run number.
 - A tag `v1.4.0` starts the release workflow, but only after the release gate passes: no parity gaps, and every flag that is on is done on every platform it lists.
 
@@ -313,7 +313,7 @@ Release builds are signed only in CI, never on a laptop. The signing workflow ru
 
 - **Android:** the app checks GitHub Releases at most once a day and shows "Version 1.4.0 is available" with a link to the APK. Users of Obtainium can track the repo instead. The check can be turned off.
 - **macOS:** the same check and banner. The user drags the new version from the disk image over the old one in Applications.
-- **iPhone:** a SideStore and AltStore source file (`apps.json`) is published with each release, so sideloaders get the update in SideStore.
+- **iPhone and iPad:** a SideStore and AltStore source file (`apps.json`) is published with each release, so sideloaders get the update in SideStore.
 
 ### Release steps
 

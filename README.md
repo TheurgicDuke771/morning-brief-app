@@ -1,6 +1,6 @@
 # Morning Brief
 
-A daily, finite news issue built on your own device from your own feeds and read-later list. Native apps for iPhone, Mac and Android.
+A daily, finite news issue built on your own device from your own feeds and read-later list. Native apps for iPhone, iPad, Mac and Android.
 
 The app gathers stories from your feed service (FreshRSS, Miniflux, Inoreader, Feedbin or plain RSS) and your read-later service (Readeck, Wallabag, Karakeep, Instapaper, Raindrop.io). It removes duplicates, including the same story in two languages. It then picks a short issue, either with rules or with a small embedding model that runs on the device.
 
@@ -18,7 +18,7 @@ Releases will be published as files on GitHub Releases, not in the app stores:
 |---|---|---|
 | Android | signed `.apk` | updates install over the previous version |
 | macOS | `.dmg` | open once with System Settings › Privacy & Security › Open Anyway |
-| iPhone | `.ipa` | sideload with SideStore or AltStore using your own Apple ID |
+| iPhone and iPad | `.ipa` | sideload with SideStore or AltStore using your own Apple ID |
 
 Each release has a `SHA256SUMS` file with a minisign signature, plus a GitHub build attestation for every file. See [docs/ENGINEERING.md](docs/ENGINEERING.md#releases-cd).
 

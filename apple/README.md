@@ -8,10 +8,23 @@ Swift and SwiftUI. One Xcode project with an iOS target and a macOS target, plus
 | `BriefData/` | service clients and feed parsing; also builds on Linux | milestone 2 |
 | `BriefStore/` | SwiftData and settings | milestone 2 |
 | `BriefML/` | model module | milestone 4 |
-| `MorningBrief.xcodeproj` | the iOS and macOS apps | created in Xcode in milestone 1 |
+| `MorningBrief.xcodeproj` | the apps: target `MorningBrief` for iPhone and iPad, `MorningBriefMac` for Mac | started: an empty first screen |
+| `MorningBrief/` | source files of both apps | started |
 
 ```sh
-cd BriefCore && swift test
+cd BriefCore && swift test            # logic tests
+open MorningBrief.xcodeproj           # pick a scheme, then Run
 ```
+
+Build both apps from the command line, as CI does:
+
+```sh
+xcodebuild build -project MorningBrief.xcodeproj -scheme MorningBrief -destination 'generic/platform=iOS Simulator' -quiet
+xcodebuild build -project MorningBrief.xcodeproj -scheme MorningBriefMac -destination 'generic/platform=macOS' -quiet
+```
+
+- **Files:** Xcode follows the `MorningBrief/` folder, so a new Swift file joins both apps without a change to the project file. Use `#if os(macOS)` for small differences.
+- **Signing:** neither build needs an Apple account. To run on a real iPhone or iPad, choose your own team in Xcode, and don't commit that change.
+- **Warnings** in the app code are errors.
 
 `BriefCore` builds with the Swift command-line tools. The app targets need Xcode 27.
