@@ -17,7 +17,6 @@ Planned commands, by milestone (see docs/ENGINEERING.md, "What tools/ covers" in
 | Command | Job | Milestone |
 |---|---|---|
 | `mb codegen` for strings | UI copy into the apps' string files; constants and flags are done | 1 |
-| `mb servers` for read-later | Readeck, Wallabag and Karakeep; the feed servers are done | 1 |
 | `mb compare` | compare an app's output with a test case | 1 |
 | `mb difftest` | random inputs through both apps' logic | 2 |
 | `mb models export/verify/publish` | ONNX export, shrinking, checks, upload | 4 |

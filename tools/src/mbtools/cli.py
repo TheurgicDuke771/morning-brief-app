@@ -48,6 +48,9 @@ def servers_up() -> None:
         ("News sites", servers.SITE),
         ("FreshRSS", servers.FRESHRSS),
         ("Miniflux", servers.MINIFLUX),
+        ("Readeck", servers.READECK),
+        ("Wallabag", servers.WALLABAG),
+        ("Karakeep", servers.KARAKEEP),
     ):
         typer.echo(f"  {name}: {url}")
 

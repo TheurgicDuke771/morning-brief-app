@@ -113,6 +113,11 @@ FEEDS = (
 )
 
 
+# the articles saved to the read-later servers: long, short, and in Spanish
+SAVED_SLUGS = ("lamp", "ferry", "transbordador")
+SAVED = tuple(p for f in FEEDS for p in f.posts if p.slug in SAVED_SLUGS)
+
+
 def rss(feed: Feed) -> str:
     items = "".join(
         f"<item><title>{escape(p.title)}</title><link>{escape(p.url)}</link>"
