@@ -234,6 +234,7 @@ Which jobs run depends on which paths changed. Any change under `spec/` runs bot
 | Job | Runs when these change | Runner | Steps |
 |---|---|---|---|
 | spec | `spec/`, `tools/` | Linux | check JSON against schemas, regenerate code and diff, check the feature registry, run Python tests |
+| servers | `tools/servers/` and the code that fills it | Linux | start and fill the Docker test servers, read them back through their APIs |
 | apple-core | `apple/BriefCore`, `spec/` | macOS | `swift test` (logic and shared test cases) |
 | apple-app | `apple/`, `spec/` | macOS | lint, build iOS and macOS, unit and snapshot tests |
 | apple-data | `apple/` data module, `spec/` | Linux | build on Linux, client tests against the Docker servers |
