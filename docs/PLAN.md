@@ -9,6 +9,7 @@ Native iOS, macOS and Android apps built from [morning-brief](https://github.com
 | Delivery time | No fixed time. The issue is built when the app is opened. |
 | LLM | None. No generated summaries. Every word shown comes from the source. |
 | Picking | The user chooses **Rules** (no model) or **Smart** (on-device embeddings), and in Smart mode which model. |
+| Setup | Three screens: connect feeds, topics and languages, Rules or Smart. Everything else has a default, offered later through setup cards in the issue and in Settings. |
 | Learning from feedback | In v1.1, in both picker modes: like/dislike as an opt-in, off by default. v1 has no ratings and no learning. |
 | Write back to services | Yes, where the service allows it: mark stories read in the feed service, archive finished saved articles in the read-later service. |
 | Repeats | A story is never repeated on a later day, unless it has moved on, in which case it comes back marked "Update". |
@@ -198,16 +199,22 @@ Like, dislike and learning come in v1.1 (see "After v1").
 
 ### Preferences (onboarding, then Settings)
 
-Onboarding is 8 steps, one decision each:
+Setup is three screens. Everything on them except the feed source is prefilled, and every choice can be changed later in Settings.
 
-1. Feed source.
-2. Connect to it (server, user, API password).
-3. Read-later service (optional, can be skipped).
-4. Topics: include, or favourite (★). Region.
-5. Languages: main language, optional second language, and which version to show when a story is in both.
-6. **Always show / Show less / Never show** for words, sources and topics (optional). It starts with the `JUNK` list from the Python version: deals, coupons, puzzles, horoscopes, sponsored.
-7. Picker (Rules or Smart) and, for Smart, the model: Light (bge-small-en-v1.5) or Multilingual (EmbeddingGemma 2, 270M text), with a link to Pick your own model. Setup and Settings both show each model's name, size and languages. Smart is recommended, and Multilingual is preselected when a second language is set.
-8. Reading time (default 20 minutes) and when a new issue starts (default 4:00), then "Build my first issue".
+1. **Connect your feeds.** Enter a server address and the app detects the service, or pick a service from a list. Sign-in is on the same screen. Or add feed URLs or import an OPML file, with no account.
+2. **Topics and languages.** Common topics are already on: tap to include or leave out, or mark a favourite (★). Region and main language come from the device. "Add a second language" is optional; adding one also asks which version to show when a story is in both.
+3. **Rules or Smart.** Smart is recommended. The app picks its model: Multilingual (EmbeddingGemma 2, 270M text) when a second language is set, otherwise Light (bge-small-en-v1.5). The screen shows the model's name, download size and languages, with a link to Pick your own model. Then "Build my first issue".
+
+**The first issue doesn't wait for a model.** If Smart was chosen, the first issue is built with Rules while the model downloads. That issue stays as it is; Smart takes over from the next one.
+
+**Everything else starts with a default.** The first issues show a few setup cards for these. Each can be dismissed, and all of them are in Settings too:
+
+| Setting | Default | Setup card |
+|---|---|---|
+| Read-later service | none | "Connect your read-later service" |
+| **Always show / Show less / Never show** for words, sources and topics | Never show: the `JUNK` list from the Python version (deals, coupons, puzzles, horoscopes, sponsored) | "Hide what you don't want" |
+| Reading time | 20 minutes | "How long is your morning?" (also sets when a new issue starts) |
+| When a new issue starts | 4:00 | (same card) |
 
 ### Storage and housekeeping
 
@@ -242,7 +249,7 @@ Page-size presets come from the Python version's screen list (6", 6.8", 7", 8", 
   - Same-story sheet: other sources, near-copies hidden, "Not the same story", "Follow this story"
   - Article reader with Save, and a menu with Mute topic, Mute source, Why was this picked?
   - Past issues
-- Setup: the 8 steps under Preferences. The model-switching costs appear in Settings › Picker & model, where a switch can happen, not during setup.
+- Setup: the three screens under Preferences, then setup cards in the first issues. The model-switching costs appear in Settings › Picker & model, where a switch can happen, not during setup.
 - Settings: a home list in three groups, each row showing its current value and opening its own page:
   - Your issue: Issue (reading time, when a new issue starts), Topics & languages, Always / never show
   - Picking: Picker & model, then Pick your own model (one combined list, English only and Multilingual)
