@@ -1,0 +1,7 @@
+# Dependencies allowed despite failing the licence check. One entry each, with a reason.
+# Example:
+# - package: some-library
+#   platform: android
+#   licence: "GPL-2.0 OR MIT"
+#   reason: dual licensed; we use it under MIT
+[]

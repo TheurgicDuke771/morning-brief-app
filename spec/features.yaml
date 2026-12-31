@@ -1,0 +1,99 @@
+# Every feature, its test cases and its status per platform.
+# status: planned | in-progress | done. A platform is "done" only when its app passes all the feature's test cases.
+# IDs: F-0xx for features on both platforms, F-1xx for platform-only features.
+
+- id: F-001
+  name: Seeded random generator (SplitMix64) for surprise picks
+  fixtures: [rng/*]
+  platforms: [apple, android]
+  status: {apple: done, android: done}
+
+- id: F-002
+  name: Link cleanup (L0 dedup)
+  fixtures: [urls/*]
+  platforms: [apple, android]
+  status: {apple: planned, android: planned}
+
+- id: F-003
+  name: Near-identical text (L1 dedup)
+  fixtures: [near-duplicates/*]
+  platforms: [apple, android]
+  status: {apple: planned, android: planned}
+
+- id: F-004
+  name: Same story by embedding, across languages (L2 dedup)
+  fixtures: [same-story/*]
+  platforms: [apple, android]
+  status: {apple: planned, android: planned}
+
+- id: F-005
+  name: Score formula
+  fixtures: [score/*]
+  platforms: [apple, android]
+  status: {apple: planned, android: planned}
+
+- id: F-006
+  name: Selection (per-topic limits, variety, reading-time budget, surprise picks)
+  fixtures: [select/*]
+  platforms: [apple, android]
+  status: {apple: planned, android: planned}
+
+- id: F-007
+  name: No repeats across days, except "Update"
+  fixtures: [repeats/*]
+  platforms: [apple, android]
+  status: {apple: planned, android: planned}
+
+- id: F-008
+  name: Issue structure and sections
+  fixtures: [issue/*]
+  platforms: [apple, android]
+  status: {apple: planned, android: planned}
+
+- id: F-009
+  name: Edition boundary (default 4:00 local time)
+  fixtures: [edition/*]
+  platforms: [apple, android]
+  status: {apple: planned, android: planned}
+
+- id: F-010
+  name: Always show, show less, never show filters
+  fixtures: [filters/*]
+  platforms: [apple, android]
+  status: {apple: planned, android: planned}
+
+- id: F-011
+  name: Rules-mode learner
+  fixtures: [learn-rules/*]
+  platforms: [apple, android]
+  status: {apple: planned, android: planned}
+
+- id: F-012
+  name: Smart-mode learner
+  fixtures: [learn-smart/*]
+  platforms: [apple, android]
+  status: {apple: planned, android: planned}
+
+- id: F-013
+  name: Second language mixed in, with the version-to-show setting
+  fixtures: [languages/*]
+  platforms: [apple, android]
+  status: {apple: planned, android: planned}
+
+- id: F-014
+  name: Link posts from social feeds
+  fixtures: [link-posts/*]
+  platforms: [apple, android]
+  status: {apple: planned, android: planned}
+
+- id: F-015
+  name: Retention and clean-up
+  fixtures: [retention/*]
+  platforms: [apple, android]
+  status: {apple: planned, android: planned}
+
+- id: F-101
+  name: Mac three-column layout
+  fixtures: []
+  platforms: [apple]
+  status: {apple: planned}

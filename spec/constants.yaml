@@ -1,0 +1,45 @@
+# Shared constants. Generated into SpecConstants.swift and SpecConstants.kt by `mb codegen`.
+# Draft: values come from morning-brief's settings.py and docs/PLAN.md; tuned in milestones 2 and 4.
+
+issue:
+  reading_minutes: 20          # budget for full articles; saved ones come first
+  words_per_minute: 230
+  full_articles: 4
+  long_words: 2300             # a longer saved article is cut to its opening
+  opening_words: 450
+  max_words: 1800              # articles from feeds are never longer than this
+  saved_days: 10               # saved articles that don't fit wait this long
+  images_per_article: 1
+  edition_boundary: "04:00"    # local time; a new day's issue starts here
+
+retention:
+  options_days: [7, 30, 90, null]   # null = forever
+  default_days: 30
+
+dedup:
+  same_story_window_hours: 36
+
+random:
+  algorithm: splitmix64
+  seed: issue_date_yyyymmdd    # e.g. 2026-12-31 -> 20261231
+
+sort_tie_break: [score_desc, published_desc, id_asc]
+
+topics:                        # draft list; labels come from spec/strings
+  - world
+  - regional
+  - politics
+  - business
+  - tech
+  - science
+  - health
+  - culture
+  - sport
+
+junk_patterns:                 # default "never show" words, from morning-brief's JUNK
+  - deals
+  - coupons
+  - promo codes
+  - sponsored
+  - puzzles
+  - horoscopes

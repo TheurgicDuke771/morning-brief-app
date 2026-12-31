@@ -1,0 +1,7 @@
+# Build-time feature flags. Generated into Flags.swift and Flags.kt by `mb codegen`.
+# A flag that is on in a release must be "done" in features.yaml on every platform it lists.
+# Example:
+# - name: social_sources
+#   feature: F-020
+#   default: false
+[]
