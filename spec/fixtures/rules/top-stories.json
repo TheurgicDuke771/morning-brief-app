@@ -1,0 +1,2131 @@
+[
+  {
+    "name": "no-items",
+    "note": "Nothing in, nothing out.",
+    "input": {
+      "now": "2027-03-10T07:00:00+00:00",
+      "settings": {
+        "feed_weights": [
+          {
+            "feed": "Harbour Times",
+            "weight": 3.0
+          },
+          {
+            "feed": "North Wire",
+            "weight": 3.0
+          },
+          {
+            "feed": "Civic Radio",
+            "weight": 2.5
+          },
+          {
+            "feed": "Circuit Weekly",
+            "weight": 2.0
+          },
+          {
+            "feed": "Tidepool Science",
+            "weight": 2.0
+          }
+        ],
+        "category_limits": [
+          {
+            "category": "News",
+            "limit": 4
+          },
+          {
+            "category": "Science",
+            "limit": 1
+          },
+          {
+            "category": "Tech",
+            "limit": 2
+          }
+        ],
+        "brief_feeds": [
+          "Circuit Weekly",
+          "Gadget Post",
+          "Handset Daily"
+        ],
+        "full_text_feeds": [
+          {
+            "feed": "Circuit Weekly",
+            "limit": 2
+          },
+          {
+            "feed": "Long Read Club",
+            "limit": 1
+          }
+        ],
+        "never_show": [
+          "deals",
+          "coupons",
+          "promo codes",
+          "sponsored",
+          "puzzles",
+          "horoscopes"
+        ],
+        "top_stories": 6,
+        "tech_brief": 5,
+        "reading_minutes": 20,
+        "words_per_minute": 230,
+        "full_articles": 4,
+        "long_words": 2300,
+        "opening_words": 450,
+        "max_words": 1800
+      },
+      "items": []
+    },
+    "expected": {
+      "stories": []
+    }
+  },
+  {
+    "name": "weight-and-age",
+    "note": "Score is the feed's weight minus a point per day: an older story from a heavier feed can still lead.",
+    "input": {
+      "now": "2027-03-10T07:00:00+00:00",
+      "settings": {
+        "feed_weights": [
+          {
+            "feed": "Harbour Times",
+            "weight": 3.0
+          },
+          {
+            "feed": "North Wire",
+            "weight": 3.0
+          },
+          {
+            "feed": "Civic Radio",
+            "weight": 2.5
+          },
+          {
+            "feed": "Circuit Weekly",
+            "weight": 2.0
+          },
+          {
+            "feed": "Tidepool Science",
+            "weight": 2.0
+          }
+        ],
+        "category_limits": [
+          {
+            "category": "News",
+            "limit": 4
+          },
+          {
+            "category": "Science",
+            "limit": 1
+          },
+          {
+            "category": "Tech",
+            "limit": 2
+          }
+        ],
+        "brief_feeds": [
+          "Circuit Weekly",
+          "Gadget Post",
+          "Handset Daily"
+        ],
+        "full_text_feeds": [
+          {
+            "feed": "Circuit Weekly",
+            "limit": 2
+          },
+          {
+            "feed": "Long Read Club",
+            "limit": 1
+          }
+        ],
+        "never_show": [
+          "deals",
+          "coupons",
+          "promo codes",
+          "sponsored",
+          "puzzles",
+          "horoscopes"
+        ],
+        "top_stories": 6,
+        "tech_brief": 5,
+        "reading_minutes": 20,
+        "words_per_minute": 230,
+        "full_articles": 4,
+        "long_words": 2300,
+        "opening_words": 450,
+        "max_words": 1800
+      },
+      "items": [
+        {
+          "id": "a",
+          "title": "Library opens late",
+          "text": "Readers may borrow books until ten at night.",
+          "feed": "Civic Radio",
+          "category": "News",
+          "link": "https://example.com/a",
+          "published": "2027-03-10T06:00:00+00:00"
+        },
+        {
+          "id": "b",
+          "title": "Bridge repainted",
+          "text": "Painters finished the east side on Tuesday.",
+          "feed": "Harbour Times",
+          "category": "News",
+          "link": "https://example.com/b",
+          "published": "2027-03-10T01:00:00+00:00"
+        },
+        {
+          "id": "c",
+          "title": "Market moves",
+          "text": "Stalls now stand along the canal instead.",
+          "feed": "North Wire",
+          "category": "News",
+          "link": "https://example.com/c",
+          "published": "2027-03-09T01:00:00+00:00"
+        }
+      ]
+    },
+    "expected": {
+      "stories": [
+        {
+          "id": "b",
+          "score": 2.75,
+          "related": []
+        },
+        {
+          "id": "a",
+          "score": 2.4583333333333335,
+          "related": []
+        },
+        {
+          "id": "c",
+          "score": 1.75,
+          "related": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "left-out",
+    "note": "Left out: a feed with no weight, a never-show word in any letter case, and text of 30 characters or fewer. 31 characters is enough.",
+    "input": {
+      "now": "2027-03-10T07:00:00+00:00",
+      "settings": {
+        "feed_weights": [
+          {
+            "feed": "Harbour Times",
+            "weight": 3.0
+          },
+          {
+            "feed": "North Wire",
+            "weight": 3.0
+          },
+          {
+            "feed": "Civic Radio",
+            "weight": 2.5
+          },
+          {
+            "feed": "Circuit Weekly",
+            "weight": 2.0
+          },
+          {
+            "feed": "Tidepool Science",
+            "weight": 2.0
+          }
+        ],
+        "category_limits": [
+          {
+            "category": "News",
+            "limit": 4
+          },
+          {
+            "category": "Science",
+            "limit": 1
+          },
+          {
+            "category": "Tech",
+            "limit": 2
+          }
+        ],
+        "brief_feeds": [
+          "Circuit Weekly",
+          "Gadget Post",
+          "Handset Daily"
+        ],
+        "full_text_feeds": [
+          {
+            "feed": "Circuit Weekly",
+            "limit": 2
+          },
+          {
+            "feed": "Long Read Club",
+            "limit": 1
+          }
+        ],
+        "never_show": [
+          "deals",
+          "coupons",
+          "promo codes",
+          "sponsored",
+          "puzzles",
+          "horoscopes"
+        ],
+        "top_stories": 6,
+        "tech_brief": 5,
+        "reading_minutes": 20,
+        "words_per_minute": 230,
+        "full_articles": 4,
+        "long_words": 2300,
+        "opening_words": 450,
+        "max_words": 1800
+      },
+      "items": [
+        {
+          "id": "no-weight",
+          "title": "Roses early",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "feed": "Garden Gate",
+          "category": "News",
+          "link": "https://example.com/no-weight",
+          "published": "2027-03-10T06:00:00+00:00"
+        },
+        {
+          "id": "junk",
+          "title": "Best DEALS this week",
+          "text": "Kettles and lamps. Kettles and lamps. Kettles and lamps. Kettles and lamps. ",
+          "feed": "Harbour Times",
+          "category": "News",
+          "link": "https://example.com/junk",
+          "published": "2027-03-10T05:00:00+00:00"
+        },
+        {
+          "id": "part-word",
+          "title": "Dealsbury fair",
+          "text": "A village fair. A village fair. A village fair. A village fair. ",
+          "feed": "Harbour Times",
+          "category": "News",
+          "link": "https://example.com/part-word",
+          "published": "2027-03-10T04:00:00+00:00"
+        },
+        {
+          "id": "text-30",
+          "title": "Too short",
+          "text": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+          "feed": "North Wire",
+          "category": "News",
+          "link": "https://example.com/text-30",
+          "published": "2027-03-10T03:00:00+00:00"
+        },
+        {
+          "id": "text-31",
+          "title": "Long enough",
+          "text": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+          "feed": "North Wire",
+          "category": "News",
+          "link": "https://example.com/text-31",
+          "published": "2027-03-10T02:00:00+00:00"
+        }
+      ]
+    },
+    "expected": {
+      "stories": [
+        {
+          "id": "part-word",
+          "score": 2.875,
+          "related": []
+        },
+        {
+          "id": "text-31",
+          "score": 2.7916666666666665,
+          "related": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "text-length-in-code-points",
+    "note": "Text length counts Unicode code points. 30 emoji are too short, although they are 60 UTF-16 units. 16 letters each with a combining accent are 32 code points, long enough, although they show as 16 characters.",
+    "input": {
+      "now": "2027-03-10T07:00:00+00:00",
+      "settings": {
+        "feed_weights": [
+          {
+            "feed": "Harbour Times",
+            "weight": 3.0
+          },
+          {
+            "feed": "North Wire",
+            "weight": 3.0
+          },
+          {
+            "feed": "Civic Radio",
+            "weight": 2.5
+          },
+          {
+            "feed": "Circuit Weekly",
+            "weight": 2.0
+          },
+          {
+            "feed": "Tidepool Science",
+            "weight": 2.0
+          }
+        ],
+        "category_limits": [
+          {
+            "category": "News",
+            "limit": 4
+          },
+          {
+            "category": "Science",
+            "limit": 1
+          },
+          {
+            "category": "Tech",
+            "limit": 2
+          }
+        ],
+        "brief_feeds": [
+          "Circuit Weekly",
+          "Gadget Post",
+          "Handset Daily"
+        ],
+        "full_text_feeds": [
+          {
+            "feed": "Circuit Weekly",
+            "limit": 2
+          },
+          {
+            "feed": "Long Read Club",
+            "limit": 1
+          }
+        ],
+        "never_show": [
+          "deals",
+          "coupons",
+          "promo codes",
+          "sponsored",
+          "puzzles",
+          "horoscopes"
+        ],
+        "top_stories": 6,
+        "tech_brief": 5,
+        "reading_minutes": 20,
+        "words_per_minute": 230,
+        "full_articles": 4,
+        "long_words": 2300,
+        "opening_words": 450,
+        "max_words": 1800
+      },
+      "items": [
+        {
+          "id": "emoji-30",
+          "title": "Emoji",
+          "text": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+          "feed": "Harbour Times",
+          "category": "News",
+          "link": "https://example.com/emoji-30",
+          "published": "2027-03-10T06:00:00+00:00"
+        },
+        {
+          "id": "accents-32",
+          "title": "Accents",
+          "text": "e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301",
+          "feed": "North Wire",
+          "category": "News",
+          "link": "https://example.com/accents-32",
+          "published": "2027-03-10T05:00:00+00:00"
+        }
+      ]
+    },
+    "expected": {
+      "stories": [
+        {
+          "id": "accents-32",
+          "score": 2.9166666666666665,
+          "related": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "feed-name-prefix",
+    "note": "A setting matches every feed whose name starts with it, and only at the start.",
+    "input": {
+      "now": "2027-03-10T07:00:00+00:00",
+      "settings": {
+        "feed_weights": [
+          {
+            "feed": "Harbour Times",
+            "weight": 3.0
+          },
+          {
+            "feed": "North Wire",
+            "weight": 3.0
+          },
+          {
+            "feed": "Civic Radio",
+            "weight": 2.5
+          },
+          {
+            "feed": "Circuit Weekly",
+            "weight": 2.0
+          },
+          {
+            "feed": "Tidepool Science",
+            "weight": 2.0
+          }
+        ],
+        "category_limits": [
+          {
+            "category": "News",
+            "limit": 4
+          },
+          {
+            "category": "Science",
+            "limit": 1
+          },
+          {
+            "category": "Tech",
+            "limit": 2
+          }
+        ],
+        "brief_feeds": [
+          "Circuit Weekly",
+          "Gadget Post",
+          "Handset Daily"
+        ],
+        "full_text_feeds": [
+          {
+            "feed": "Circuit Weekly",
+            "limit": 2
+          },
+          {
+            "feed": "Long Read Club",
+            "limit": 1
+          }
+        ],
+        "never_show": [
+          "deals",
+          "coupons",
+          "promo codes",
+          "sponsored",
+          "puzzles",
+          "horoscopes"
+        ],
+        "top_stories": 6,
+        "tech_brief": 5,
+        "reading_minutes": 20,
+        "words_per_minute": 230,
+        "full_articles": 4,
+        "long_words": 2300,
+        "opening_words": 450,
+        "max_words": 1800
+      },
+      "items": [
+        {
+          "id": "starts",
+          "title": "One",
+          "text": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+          "feed": "Harbour Times - World",
+          "category": "News",
+          "link": "https://example.com/starts",
+          "published": "2027-03-10T06:00:00+00:00"
+        },
+        {
+          "id": "inside",
+          "title": "Two",
+          "text": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+          "feed": "The Harbour Times",
+          "category": "News",
+          "link": "https://example.com/inside",
+          "published": "2027-03-10T05:00:00+00:00"
+        }
+      ]
+    },
+    "expected": {
+      "stories": [
+        {
+          "id": "starts",
+          "score": 2.9583333333333335,
+          "related": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "same-link-in-two-feeds",
+    "note": "The same link again is one story: the newest copy stays and gains 1.5 points for each other copy.",
+    "input": {
+      "now": "2027-03-10T07:00:00+00:00",
+      "settings": {
+        "feed_weights": [
+          {
+            "feed": "Harbour Times",
+            "weight": 3.0
+          },
+          {
+            "feed": "North Wire",
+            "weight": 3.0
+          },
+          {
+            "feed": "Civic Radio",
+            "weight": 2.5
+          },
+          {
+            "feed": "Circuit Weekly",
+            "weight": 2.0
+          },
+          {
+            "feed": "Tidepool Science",
+            "weight": 2.0
+          }
+        ],
+        "category_limits": [
+          {
+            "category": "News",
+            "limit": 4
+          },
+          {
+            "category": "Science",
+            "limit": 1
+          },
+          {
+            "category": "Tech",
+            "limit": 2
+          }
+        ],
+        "brief_feeds": [
+          "Circuit Weekly",
+          "Gadget Post",
+          "Handset Daily"
+        ],
+        "full_text_feeds": [
+          {
+            "feed": "Circuit Weekly",
+            "limit": 2
+          },
+          {
+            "feed": "Long Read Club",
+            "limit": 1
+          }
+        ],
+        "never_show": [
+          "deals",
+          "coupons",
+          "promo codes",
+          "sponsored",
+          "puzzles",
+          "horoscopes"
+        ],
+        "top_stories": 6,
+        "tech_brief": 5,
+        "reading_minutes": 20,
+        "words_per_minute": 230,
+        "full_articles": 4,
+        "long_words": 2300,
+        "opening_words": 450,
+        "max_words": 1800
+      },
+      "items": [
+        {
+          "id": "copy-1",
+          "title": "Ferry",
+          "text": "The ferry sails at noon from today.",
+          "feed": "Civic Radio",
+          "category": "News",
+          "link": "https://example.com/ferry",
+          "published": "2027-03-10T06:00:00+00:00"
+        },
+        {
+          "id": "copy-2",
+          "title": "Ferry",
+          "text": "The ferry sails at noon every day now.",
+          "feed": "Harbour Times",
+          "category": "News",
+          "link": "https://example.com/ferry",
+          "published": "2027-03-10T05:00:00+00:00"
+        },
+        {
+          "id": "copy-3",
+          "title": "Ferry",
+          "text": "The ferry sails at noon, not at one.",
+          "feed": "North Wire",
+          "category": "News",
+          "link": "https://example.com/ferry",
+          "published": "2027-03-10T04:00:00+00:00"
+        },
+        {
+          "id": "other",
+          "title": "Clock tower",
+          "text": "Its bell will ring again after repairs.",
+          "feed": "Harbour Times",
+          "category": "News",
+          "link": "https://example.com/other",
+          "published": "2027-03-10T03:00:00+00:00"
+        }
+      ]
+    },
+    "expected": {
+      "stories": [
+        {
+          "id": "copy-1",
+          "score": 5.458333333333333,
+          "related": []
+        },
+        {
+          "id": "other",
+          "score": 2.8333333333333335,
+          "related": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "related-by-rare-words",
+    "note": "Two stories sharing four uncommon words are the same story. Only the better one is printed, and it lists the other. Three shared words are not enough.",
+    "input": {
+      "now": "2027-03-10T07:00:00+00:00",
+      "settings": {
+        "feed_weights": [
+          {
+            "feed": "Harbour Times",
+            "weight": 3.0
+          },
+          {
+            "feed": "North Wire",
+            "weight": 3.0
+          },
+          {
+            "feed": "Civic Radio",
+            "weight": 2.5
+          },
+          {
+            "feed": "Circuit Weekly",
+            "weight": 2.0
+          },
+          {
+            "feed": "Tidepool Science",
+            "weight": 2.0
+          }
+        ],
+        "category_limits": [
+          {
+            "category": "News",
+            "limit": 4
+          },
+          {
+            "category": "Science",
+            "limit": 1
+          },
+          {
+            "category": "Tech",
+            "limit": 2
+          }
+        ],
+        "brief_feeds": [
+          "Circuit Weekly",
+          "Gadget Post",
+          "Handset Daily"
+        ],
+        "full_text_feeds": [
+          {
+            "feed": "Circuit Weekly",
+            "limit": 2
+          },
+          {
+            "feed": "Long Read Club",
+            "limit": 1
+          }
+        ],
+        "never_show": [
+          "deals",
+          "coupons",
+          "promo codes",
+          "sponsored",
+          "puzzles",
+          "horoscopes"
+        ],
+        "top_stories": 6,
+        "tech_brief": 5,
+        "reading_minutes": 20,
+        "words_per_minute": 230,
+        "full_articles": 4,
+        "long_words": 2300,
+        "opening_words": 450,
+        "max_words": 1800
+      },
+      "items": [
+        {
+          "id": "lead",
+          "title": "Storm floods",
+          "text": "harbour villages evacuated dawn",
+          "feed": "Harbour Times",
+          "category": "News",
+          "link": "https://example.com/lead",
+          "published": "2027-03-10T06:00:00+00:00"
+        },
+        {
+          "id": "twin",
+          "title": "Storm floods",
+          "text": "evacuated villages stay empty overnight",
+          "feed": "North Wire",
+          "category": "News",
+          "link": "https://example.com/twin",
+          "published": "2027-03-10T05:00:00+00:00"
+        },
+        {
+          "id": "three",
+          "title": "Storm",
+          "text": "villages evacuated in a planned drill",
+          "feed": "Civic Radio",
+          "category": "News",
+          "link": "https://example.com/three",
+          "published": "2027-03-10T04:00:00+00:00"
+        }
+      ]
+    },
+    "expected": {
+      "stories": [
+        {
+          "id": "lead",
+          "score": 4.458333333333333,
+          "related": [
+            "twin"
+          ]
+        },
+        {
+          "id": "three",
+          "score": 2.375,
+          "related": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "related-by-running-name",
+    "note": "A name in four titles is one of the day's big stories, and joins stories that share nothing else. Names match on their first four letters.",
+    "input": {
+      "now": "2027-03-10T07:00:00+00:00",
+      "settings": {
+        "feed_weights": [
+          {
+            "feed": "Harbour Times",
+            "weight": 3.0
+          },
+          {
+            "feed": "North Wire",
+            "weight": 3.0
+          },
+          {
+            "feed": "Civic Radio",
+            "weight": 2.5
+          },
+          {
+            "feed": "Circuit Weekly",
+            "weight": 2.0
+          },
+          {
+            "feed": "Tidepool Science",
+            "weight": 2.0
+          }
+        ],
+        "category_limits": [
+          {
+            "category": "News",
+            "limit": 4
+          },
+          {
+            "category": "Science",
+            "limit": 1
+          },
+          {
+            "category": "Tech",
+            "limit": 2
+          }
+        ],
+        "brief_feeds": [
+          "Circuit Weekly",
+          "Gadget Post",
+          "Handset Daily"
+        ],
+        "full_text_feeds": [
+          {
+            "feed": "Circuit Weekly",
+            "limit": 2
+          },
+          {
+            "feed": "Long Read Club",
+            "limit": 1
+          }
+        ],
+        "never_show": [
+          "deals",
+          "coupons",
+          "promo codes",
+          "sponsored",
+          "puzzles",
+          "horoscopes"
+        ],
+        "top_stories": 6,
+        "tech_brief": 5,
+        "reading_minutes": 20,
+        "words_per_minute": 230,
+        "full_articles": 4,
+        "long_words": 2300,
+        "opening_words": 450,
+        "max_words": 1800
+      },
+      "items": [
+        {
+          "id": "n1",
+          "title": "Velmora votes",
+          "text": "ballots are being counted slowly tonight",
+          "feed": "Harbour Times",
+          "category": "News",
+          "link": "https://example.com/n1",
+          "published": "2027-03-10T06:00:00+00:00"
+        },
+        {
+          "id": "n2",
+          "title": "Velmoran minister quits",
+          "text": "a surprise resignation before breakfast",
+          "feed": "North Wire",
+          "category": "News",
+          "link": "https://example.com/n2",
+          "published": "2027-03-10T05:00:00+00:00"
+        },
+        {
+          "id": "n3",
+          "title": "Trains halted in Velmora",
+          "text": "a signal fault is blamed for the delay",
+          "feed": "Civic Radio",
+          "category": "News",
+          "link": "https://example.com/n3",
+          "published": "2027-03-10T04:00:00+00:00"
+        },
+        {
+          "id": "n4",
+          "title": "Velmorans celebrate",
+          "text": "fireworks lit the riverbank until late",
+          "feed": "Harbour Times",
+          "category": "News",
+          "link": "https://example.com/n4",
+          "published": "2027-03-10T03:00:00+00:00"
+        },
+        {
+          "id": "n5",
+          "title": "Orchard prices climb",
+          "text": "growers expect fewer apples this autumn",
+          "feed": "North Wire",
+          "category": "News",
+          "link": "https://example.com/n5",
+          "published": "2027-03-10T02:00:00+00:00"
+        }
+      ]
+    },
+    "expected": {
+      "stories": [
+        {
+          "id": "n1",
+          "score": 7.458333333333333,
+          "related": [
+            "n2",
+            "n3",
+            "n4"
+          ]
+        },
+        {
+          "id": "n5",
+          "score": 2.7916666666666665,
+          "related": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "name-in-three-titles",
+    "note": "Three titles are not enough to make a name one of the day's big stories.",
+    "input": {
+      "now": "2027-03-10T07:00:00+00:00",
+      "settings": {
+        "feed_weights": [
+          {
+            "feed": "Harbour Times",
+            "weight": 3.0
+          },
+          {
+            "feed": "North Wire",
+            "weight": 3.0
+          },
+          {
+            "feed": "Civic Radio",
+            "weight": 2.5
+          },
+          {
+            "feed": "Circuit Weekly",
+            "weight": 2.0
+          },
+          {
+            "feed": "Tidepool Science",
+            "weight": 2.0
+          }
+        ],
+        "category_limits": [
+          {
+            "category": "News",
+            "limit": 4
+          },
+          {
+            "category": "Science",
+            "limit": 1
+          },
+          {
+            "category": "Tech",
+            "limit": 2
+          }
+        ],
+        "brief_feeds": [
+          "Circuit Weekly",
+          "Gadget Post",
+          "Handset Daily"
+        ],
+        "full_text_feeds": [
+          {
+            "feed": "Circuit Weekly",
+            "limit": 2
+          },
+          {
+            "feed": "Long Read Club",
+            "limit": 1
+          }
+        ],
+        "never_show": [
+          "deals",
+          "coupons",
+          "promo codes",
+          "sponsored",
+          "puzzles",
+          "horoscopes"
+        ],
+        "top_stories": 6,
+        "tech_brief": 5,
+        "reading_minutes": 20,
+        "words_per_minute": 230,
+        "full_articles": 4,
+        "long_words": 2300,
+        "opening_words": 450,
+        "max_words": 1800
+      },
+      "items": [
+        {
+          "id": "n1",
+          "title": "Velmora votes",
+          "text": "ballots are being counted slowly tonight",
+          "feed": "Harbour Times",
+          "category": "News",
+          "link": "https://example.com/n1",
+          "published": "2027-03-10T06:00:00+00:00"
+        },
+        {
+          "id": "n2",
+          "title": "Velmoran minister quits",
+          "text": "a surprise resignation before breakfast",
+          "feed": "North Wire",
+          "category": "News",
+          "link": "https://example.com/n2",
+          "published": "2027-03-10T05:00:00+00:00"
+        },
+        {
+          "id": "n3",
+          "title": "Trains halted in Velmora",
+          "text": "a signal fault is blamed for the delay",
+          "feed": "Civic Radio",
+          "category": "News",
+          "link": "https://example.com/n3",
+          "published": "2027-03-10T04:00:00+00:00"
+        }
+      ]
+    },
+    "expected": {
+      "stories": [
+        {
+          "id": "n1",
+          "score": 2.9583333333333335,
+          "related": []
+        },
+        {
+          "id": "n2",
+          "score": 2.9166666666666665,
+          "related": []
+        },
+        {
+          "id": "n3",
+          "score": 2.375,
+          "related": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "limits-and-order",
+    "note": "At most 4 News, 2 Tech and 1 Science, and 1 from a category with no limit of its own. Printed by category in the settings' order, others last, best first in each.",
+    "input": {
+      "now": "2027-03-10T07:00:00+00:00",
+      "settings": {
+        "feed_weights": [
+          {
+            "feed": "Harbour Times",
+            "weight": 3.0
+          },
+          {
+            "feed": "North Wire",
+            "weight": 3.0
+          },
+          {
+            "feed": "Civic Radio",
+            "weight": 2.5
+          },
+          {
+            "feed": "Circuit Weekly",
+            "weight": 2.0
+          },
+          {
+            "feed": "Tidepool Science",
+            "weight": 2.0
+          }
+        ],
+        "category_limits": [
+          {
+            "category": "News",
+            "limit": 4
+          },
+          {
+            "category": "Science",
+            "limit": 1
+          },
+          {
+            "category": "Tech",
+            "limit": 2
+          }
+        ],
+        "brief_feeds": [
+          "Circuit Weekly",
+          "Gadget Post",
+          "Handset Daily"
+        ],
+        "full_text_feeds": [
+          {
+            "feed": "Circuit Weekly",
+            "limit": 2
+          },
+          {
+            "feed": "Long Read Club",
+            "limit": 1
+          }
+        ],
+        "never_show": [
+          "deals",
+          "coupons",
+          "promo codes",
+          "sponsored",
+          "puzzles",
+          "horoscopes"
+        ],
+        "top_stories": 6,
+        "tech_brief": 5,
+        "reading_minutes": 20,
+        "words_per_minute": 230,
+        "full_articles": 4,
+        "long_words": 2300,
+        "opening_words": 450,
+        "max_words": 1800
+      },
+      "items": [
+        {
+          "id": "t1",
+          "title": "Tiny chip",
+          "text": "quartzquartzquartzquartzquartzquartz",
+          "feed": "Circuit Weekly",
+          "category": "Tech",
+          "link": "https://example.com/t1",
+          "published": "2027-03-10T06:00:00+00:00"
+        },
+        {
+          "id": "t2",
+          "title": "Loud fan",
+          "text": "basaltbasaltbasaltbasaltbasaltbasalt",
+          "feed": "Circuit Weekly",
+          "category": "Tech",
+          "link": "https://example.com/t2",
+          "published": "2027-03-10T05:00:00+00:00"
+        },
+        {
+          "id": "t3",
+          "title": "Flat cable",
+          "text": "gypsumgypsumgypsumgypsumgypsumgypsum",
+          "feed": "Circuit Weekly",
+          "category": "Tech",
+          "link": "https://example.com/t3",
+          "published": "2027-03-10T04:00:00+00:00"
+        },
+        {
+          "id": "s1",
+          "title": "Slow comet",
+          "text": "marblemarblemarblemarblemarblemarble",
+          "feed": "Tidepool Science",
+          "category": "Science",
+          "link": "https://example.com/s1",
+          "published": "2027-03-10T03:00:00+00:00"
+        },
+        {
+          "id": "s2",
+          "title": "Blue moss",
+          "text": "pumicepumicepumicepumicepumicepumice",
+          "feed": "Tidepool Science",
+          "category": "Science",
+          "link": "https://example.com/s2",
+          "published": "2027-03-10T02:00:00+00:00"
+        },
+        {
+          "id": "o1",
+          "title": "Rye bread",
+          "text": "walnutwalnutwalnutwalnutwalnutwalnut",
+          "feed": "Harbour Times",
+          "category": "Food",
+          "link": "https://example.com/o1",
+          "published": "2027-03-10T01:00:00+00:00"
+        },
+        {
+          "id": "o2",
+          "title": "Plum jam",
+          "text": "almondalmondalmondalmondalmondalmond",
+          "feed": "Harbour Times",
+          "category": "Food",
+          "link": "https://example.com/o2",
+          "published": "2027-03-10T00:00:00+00:00"
+        },
+        {
+          "id": "n1",
+          "title": "Kite race",
+          "text": "cobaltcobaltcobaltcobaltcobaltcobalt",
+          "feed": "Harbour Times",
+          "category": "News",
+          "link": "https://example.com/n1",
+          "published": "2027-03-09T23:00:00+00:00"
+        }
+      ]
+    },
+    "expected": {
+      "stories": [
+        {
+          "id": "n1",
+          "score": 2.6666666666666665,
+          "related": []
+        },
+        {
+          "id": "s1",
+          "score": 1.8333333333333333,
+          "related": []
+        },
+        {
+          "id": "t1",
+          "score": 1.9583333333333333,
+          "related": []
+        },
+        {
+          "id": "t2",
+          "score": 1.9166666666666667,
+          "related": []
+        },
+        {
+          "id": "o1",
+          "score": 2.75,
+          "related": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "stops-at-six",
+    "note": "Six stories at most, even when the limits of the categories allow more.",
+    "input": {
+      "now": "2027-03-10T07:00:00+00:00",
+      "settings": {
+        "feed_weights": [
+          {
+            "feed": "Harbour Times",
+            "weight": 3.0
+          },
+          {
+            "feed": "North Wire",
+            "weight": 3.0
+          },
+          {
+            "feed": "Civic Radio",
+            "weight": 2.5
+          },
+          {
+            "feed": "Circuit Weekly",
+            "weight": 2.0
+          },
+          {
+            "feed": "Tidepool Science",
+            "weight": 2.0
+          }
+        ],
+        "category_limits": [
+          {
+            "category": "News",
+            "limit": 4
+          },
+          {
+            "category": "Science",
+            "limit": 1
+          },
+          {
+            "category": "Tech",
+            "limit": 2
+          }
+        ],
+        "brief_feeds": [
+          "Circuit Weekly",
+          "Gadget Post",
+          "Handset Daily"
+        ],
+        "full_text_feeds": [
+          {
+            "feed": "Circuit Weekly",
+            "limit": 2
+          },
+          {
+            "feed": "Long Read Club",
+            "limit": 1
+          }
+        ],
+        "never_show": [
+          "deals",
+          "coupons",
+          "promo codes",
+          "sponsored",
+          "puzzles",
+          "horoscopes"
+        ],
+        "top_stories": 6,
+        "tech_brief": 5,
+        "reading_minutes": 20,
+        "words_per_minute": 230,
+        "full_articles": 4,
+        "long_words": 2300,
+        "opening_words": 450,
+        "max_words": 1800
+      },
+      "items": [
+        {
+          "id": "c1",
+          "title": "Kite",
+          "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "feed": "Harbour Times",
+          "category": "Category 1",
+          "link": "https://example.com/c1",
+          "published": "2027-03-10T06:00:00+00:00"
+        },
+        {
+          "id": "c2",
+          "title": "Lamp",
+          "text": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "feed": "Harbour Times",
+          "category": "Category 2",
+          "link": "https://example.com/c2",
+          "published": "2027-03-10T05:00:00+00:00"
+        },
+        {
+          "id": "c3",
+          "title": "Moss",
+          "text": "cccccccccccccccccccccccccccccccccccccccc",
+          "feed": "Harbour Times",
+          "category": "Category 3",
+          "link": "https://example.com/c3",
+          "published": "2027-03-10T04:00:00+00:00"
+        },
+        {
+          "id": "c4",
+          "title": "Nest",
+          "text": "dddddddddddddddddddddddddddddddddddddddd",
+          "feed": "Harbour Times",
+          "category": "Category 4",
+          "link": "https://example.com/c4",
+          "published": "2027-03-10T03:00:00+00:00"
+        },
+        {
+          "id": "c5",
+          "title": "Oven",
+          "text": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "feed": "Harbour Times",
+          "category": "Category 5",
+          "link": "https://example.com/c5",
+          "published": "2027-03-10T02:00:00+00:00"
+        },
+        {
+          "id": "c6",
+          "title": "Pond",
+          "text": "ffffffffffffffffffffffffffffffffffffffff",
+          "feed": "Harbour Times",
+          "category": "Category 6",
+          "link": "https://example.com/c6",
+          "published": "2027-03-10T01:00:00+00:00"
+        },
+        {
+          "id": "c7",
+          "title": "Quay",
+          "text": "gggggggggggggggggggggggggggggggggggggggg",
+          "feed": "Harbour Times",
+          "category": "Category 7",
+          "link": "https://example.com/c7",
+          "published": "2027-03-10T00:00:00+00:00"
+        },
+        {
+          "id": "c8",
+          "title": "Raft",
+          "text": "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+          "feed": "Harbour Times",
+          "category": "Category 8",
+          "link": "https://example.com/c8",
+          "published": "2027-03-09T23:00:00+00:00"
+        }
+      ]
+    },
+    "expected": {
+      "stories": [
+        {
+          "id": "c1",
+          "score": 2.9583333333333335,
+          "related": []
+        },
+        {
+          "id": "c2",
+          "score": 2.9166666666666665,
+          "related": []
+        },
+        {
+          "id": "c3",
+          "score": 2.875,
+          "related": []
+        },
+        {
+          "id": "c4",
+          "score": 2.8333333333333335,
+          "related": []
+        },
+        {
+          "id": "c5",
+          "score": 2.7916666666666665,
+          "related": []
+        },
+        {
+          "id": "c6",
+          "score": 2.75,
+          "related": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "busy-day",
+    "note": "Sixty generated stories from every feed, for the rules working together.",
+    "input": {
+      "now": "2027-03-10T07:00:00+00:00",
+      "settings": {
+        "feed_weights": [
+          {
+            "feed": "Harbour Times",
+            "weight": 3.0
+          },
+          {
+            "feed": "North Wire",
+            "weight": 3.0
+          },
+          {
+            "feed": "Civic Radio",
+            "weight": 2.5
+          },
+          {
+            "feed": "Circuit Weekly",
+            "weight": 2.0
+          },
+          {
+            "feed": "Tidepool Science",
+            "weight": 2.0
+          }
+        ],
+        "category_limits": [
+          {
+            "category": "News",
+            "limit": 4
+          },
+          {
+            "category": "Science",
+            "limit": 1
+          },
+          {
+            "category": "Tech",
+            "limit": 2
+          }
+        ],
+        "brief_feeds": [
+          "Circuit Weekly",
+          "Gadget Post",
+          "Handset Daily"
+        ],
+        "full_text_feeds": [
+          {
+            "feed": "Circuit Weekly",
+            "limit": 2
+          },
+          {
+            "feed": "Long Read Club",
+            "limit": 1
+          }
+        ],
+        "never_show": [
+          "deals",
+          "coupons",
+          "promo codes",
+          "sponsored",
+          "puzzles",
+          "horoscopes"
+        ],
+        "top_stories": 6,
+        "tech_brief": 5,
+        "reading_minutes": 20,
+        "words_per_minute": 230,
+        "full_articles": 4,
+        "long_words": 2300,
+        "opening_words": 450,
+        "max_words": 1800
+      },
+      "items": [
+        {
+          "id": "busy-00",
+          "title": "Corwick council reopens",
+          "text": "In Corwick, critics called the timetable unrealistic. At the council, engineers traced the fault to a cracked valve.",
+          "feed": "Tidepool Science",
+          "category": "Science",
+          "link": "https://example.com/busy-00",
+          "published": "2027-03-10T06:51:00+00:00"
+        },
+        {
+          "id": "busy-01",
+          "title": "Astrin harvest sets record",
+          "text": "In Astrin, volunteers gathered before sunrise with lanterns. At the harvest, volunteers gathered before sunrise with lanterns.",
+          "feed": "Civic Radio",
+          "category": "News",
+          "link": "https://example.com/busy-01",
+          "published": "2027-03-10T06:29:00+00:00"
+        },
+        {
+          "id": "busy-02",
+          "title": "Corwick choir delayed",
+          "text": "In Corwick, neighbours described months of quiet planning. At the choir, volunteers gathered before sunrise with lanterns.",
+          "feed": "Civic Radio",
+          "category": "News",
+          "link": "https://example.com/busy-02",
+          "published": "2027-03-10T06:08:00+00:00"
+        },
+        {
+          "id": "busy-03",
+          "title": "Astrin railway closes early",
+          "text": "In Astrin, engineers traced the fault to a cracked valve. At the railway, teachers brought three hundred pupils.",
+          "feed": "Tidepool Science",
+          "category": "Science",
+          "link": "https://example.com/busy-03",
+          "published": "2027-03-10T05:30:00+00:00"
+        },
+        {
+          "id": "busy-04",
+          "title": "Dunmere reservoir reopens",
+          "text": "In Dunmere, volunteers gathered before sunrise with lanterns. At the reservoir, visitors queued along the embankment.",
+          "feed": "Garden Gate",
+          "category": "Food",
+          "link": "https://example.com/busy-04",
+          "published": "2027-03-10T05:14:00+00:00"
+        },
+        {
+          "id": "busy-05",
+          "title": "Astrin choir sets record",
+          "text": "In Astrin, engineers traced the fault to a cracked valve. At the choir, neighbours described months of quiet planning.",
+          "feed": "Tidepool Science",
+          "category": "Science",
+          "link": "https://example.com/busy-05",
+          "published": "2027-03-10T04:49:00+00:00"
+        },
+        {
+          "id": "busy-06",
+          "title": "Velmora ferry faces protest",
+          "text": "In Velmora, neighbours described months of quiet planning. At the ferry, officials promised answers within weeks.",
+          "feed": "North Wire",
+          "category": "News",
+          "link": "https://example.com/busy-06",
+          "published": "2027-03-10T04:30:00+00:00"
+        },
+        {
+          "id": "busy-07",
+          "title": "Dunmere museum closes early",
+          "text": "In Dunmere, officials promised answers within weeks. At the museum, officials promised answers within weeks.",
+          "feed": "Tidepool Science",
+          "category": "Science",
+          "link": "https://example.com/busy-07",
+          "published": "2027-03-10T04:03:00+00:00"
+        },
+        {
+          "id": "busy-08",
+          "title": "Astrin harvest reopens",
+          "text": "In Astrin, visitors queued along the embankment. At the harvest, neighbours described months of quiet planning.",
+          "feed": "Tidepool Science",
+          "category": "Science",
+          "link": "https://example.com/busy-08",
+          "published": "2027-03-10T03:21:00+00:00"
+        },
+        {
+          "id": "busy-09",
+          "title": "Corwick reservoir sets record",
+          "text": "In Corwick, teachers brought three hundred pupils. At the reservoir, critics called the timetable unrealistic.",
+          "feed": "North Wire",
+          "category": "News",
+          "link": "https://example.com/busy-09",
+          "published": "2027-03-10T03:00:00+00:00"
+        },
+        {
+          "id": "busy-10",
+          "title": "Astrin railway wins funding",
+          "text": "In Astrin, engineers traced the fault to a cracked valve. At the railway, critics called the timetable unrealistic.",
+          "feed": "Garden Gate",
+          "category": "Food",
+          "link": "https://example.com/busy-10",
+          "published": "2027-03-10T02:42:00+00:00"
+        },
+        {
+          "id": "busy-11",
+          "title": "Dunmere reservoir delayed",
+          "text": "In Dunmere, volunteers gathered before sunrise with lanterns. At the reservoir, engineers traced the fault to a cracked valve.",
+          "feed": "North Wire",
+          "category": "News",
+          "link": "https://example.com/busy-11",
+          "published": "2027-03-10T02:18:00+00:00"
+        },
+        {
+          "id": "busy-12",
+          "title": "Farrowby railway reopens",
+          "text": "In Farrowby, volunteers gathered before sunrise with lanterns. At the railway, teachers brought three hundred pupils.",
+          "feed": "North Wire",
+          "category": "News",
+          "link": "https://example.com/busy-12",
+          "published": "2027-03-10T01:47:00+00:00"
+        },
+        {
+          "id": "busy-13",
+          "title": "Eskham railway wins funding",
+          "text": "In Eskham, critics called the timetable unrealistic. At the railway, volunteers gathered before sunrise with lanterns.",
+          "feed": "Civic Radio",
+          "category": "News",
+          "link": "https://example.com/busy-13",
+          "published": "2027-03-10T01:20:00+00:00"
+        },
+        {
+          "id": "busy-14",
+          "title": "Farrowby railway sets record",
+          "text": "In Farrowby, neighbours described months of quiet planning. At the railway, visitors queued along the embankment.",
+          "feed": "Harbour Times - World",
+          "category": "News",
+          "link": "https://example.com/busy-14",
+          "published": "2027-03-10T01:00:00+00:00"
+        },
+        {
+          "id": "busy-15",
+          "title": "Velmora harvest delayed",
+          "text": "In Velmora, engineers traced the fault to a cracked valve. At the harvest, volunteers gathered before sunrise with lanterns.",
+          "feed": "Tidepool Science",
+          "category": "Science",
+          "link": "https://example.com/busy-15",
+          "published": "2027-03-10T00:26:00+00:00"
+        },
+        {
+          "id": "busy-16",
+          "title": "Eskham museum sets record",
+          "text": "In Eskham, neighbours described months of quiet planning. At the museum, critics called the timetable unrealistic.",
+          "feed": "North Wire",
+          "category": "News",
+          "link": "https://example.com/busy-16",
+          "published": "2027-03-10T00:19:00+00:00"
+        },
+        {
+          "id": "busy-17",
+          "title": "Velmora ferry faces protest",
+          "text": "In Velmora, the budget doubled after a second survey. At the ferry, critics called the timetable unrealistic.",
+          "feed": "Circuit Weekly",
+          "category": "Tech",
+          "link": "https://example.com/busy-17",
+          "published": "2027-03-09T23:38:00+00:00"
+        },
+        {
+          "id": "busy-18",
+          "title": "Farrowby museum sets record",
+          "text": "In Farrowby, officials promised answers within weeks. At the museum, engineers traced the fault to a cracked valve.",
+          "feed": "Tidepool Science",
+          "category": "Science",
+          "link": "https://example.com/busy-18",
+          "published": "2027-03-09T23:12:00+00:00"
+        },
+        {
+          "id": "busy-19",
+          "title": "Dunmere ferry closes early",
+          "text": "In Dunmere, officials promised answers within weeks. At the ferry, engineers traced the fault to a cracked valve.",
+          "feed": "Harbour Times - World",
+          "category": "News",
+          "link": "https://example.com/busy-19",
+          "published": "2027-03-09T23:05:00+00:00"
+        },
+        {
+          "id": "busy-20",
+          "title": "Farrowby council wins funding",
+          "text": "In Farrowby, visitors queued along the embankment. At the council, the budget doubled after a second survey.",
+          "feed": "North Wire",
+          "category": "News",
+          "link": "https://example.com/busy-20",
+          "published": "2027-03-09T22:38:00+00:00"
+        },
+        {
+          "id": "busy-21",
+          "title": "Astrin ferry reopens",
+          "text": "In Astrin, officials promised answers within weeks. At the ferry, officials promised answers within weeks.",
+          "feed": "Civic Radio",
+          "category": "News",
+          "link": "https://example.com/busy-21",
+          "published": "2027-03-09T22:00:00+00:00"
+        },
+        {
+          "id": "busy-22",
+          "title": "Eskham reservoir wins funding",
+          "text": "In Eskham, engineers traced the fault to a cracked valve. At the reservoir, visitors queued along the embankment.",
+          "feed": "Garden Gate",
+          "category": "Food",
+          "link": "https://example.com/busy-22",
+          "published": "2027-03-09T21:44:00+00:00"
+        },
+        {
+          "id": "busy-23",
+          "title": "Astrin museum delayed",
+          "text": "In Astrin, neighbours described months of quiet planning. At the museum, the budget doubled after a second survey.",
+          "feed": "Civic Radio",
+          "category": "News",
+          "link": "https://example.com/busy-23",
+          "published": "2027-03-09T21:07:00+00:00"
+        },
+        {
+          "id": "busy-24",
+          "title": "Dunmere council reopens",
+          "text": "In Dunmere, volunteers gathered before sunrise with lanterns. At the council, the budget doubled after a second survey.",
+          "feed": "Circuit Weekly",
+          "category": "Tech",
+          "link": "https://example.com/busy-24",
+          "published": "2027-03-09T20:45:00+00:00"
+        },
+        {
+          "id": "busy-25",
+          "title": "Farrowby orchard closes early",
+          "text": "In Farrowby, visitors queued along the embankment. At the orchard, visitors queued along the embankment.",
+          "feed": "Harbour Times - World",
+          "category": "News",
+          "link": "https://example.com/busy-25",
+          "published": "2027-03-09T20:32:00+00:00"
+        },
+        {
+          "id": "busy-26",
+          "title": "Corwick choir wins funding",
+          "text": "In Corwick, neighbours described months of quiet planning. At the choir, volunteers gathered before sunrise with lanterns.",
+          "feed": "Garden Gate",
+          "category": "Food",
+          "link": "https://example.com/busy-26",
+          "published": "2027-03-09T20:10:00+00:00"
+        },
+        {
+          "id": "busy-27",
+          "title": "Corwick harvest sets record",
+          "text": "In Corwick, officials promised answers within weeks. At the harvest, the budget doubled after a second survey.",
+          "feed": "Tidepool Science",
+          "category": "Science",
+          "link": "https://example.com/busy-27",
+          "published": "2027-03-09T19:41:00+00:00"
+        },
+        {
+          "id": "busy-28",
+          "title": "Dunmere orchard faces protest",
+          "text": "In Dunmere, engineers traced the fault to a cracked valve. At the orchard, teachers brought three hundred pupils.",
+          "feed": "North Wire",
+          "category": "News",
+          "link": "https://example.com/busy-28",
+          "published": "2027-03-09T19:04:00+00:00"
+        },
+        {
+          "id": "busy-29",
+          "title": "Dunmere ferry sets record",
+          "text": "In Dunmere, officials promised answers within weeks. At the ferry, neighbours described months of quiet planning.",
+          "feed": "North Wire",
+          "category": "News",
+          "link": "https://example.com/busy-29",
+          "published": "2027-03-09T18:49:00+00:00"
+        },
+        {
+          "id": "busy-30",
+          "title": "Astrin harvest faces protest",
+          "text": "In Astrin, neighbours described months of quiet planning. At the harvest, volunteers gathered before sunrise with lanterns.",
+          "feed": "North Wire",
+          "category": "News",
+          "link": "https://example.com/busy-30",
+          "published": "2027-03-09T18:17:00+00:00"
+        },
+        {
+          "id": "busy-31",
+          "title": "Dunmere reservoir delayed",
+          "text": "In Dunmere, the budget doubled after a second survey. At the reservoir, neighbours described months of quiet planning.",
+          "feed": "Garden Gate",
+          "category": "Food",
+          "link": "https://example.com/busy-31",
+          "published": "2027-03-09T17:52:00+00:00"
+        },
+        {
+          "id": "busy-32",
+          "title": "Dunmere ferry delayed",
+          "text": "In Dunmere, critics called the timetable unrealistic. At the ferry, critics called the timetable unrealistic.",
+          "feed": "Garden Gate",
+          "category": "Food",
+          "link": "https://example.com/busy-32",
+          "published": "2027-03-09T17:25:00+00:00"
+        },
+        {
+          "id": "busy-33",
+          "title": "Eskham museum reopens",
+          "text": "In Eskham, visitors queued along the embankment. At the museum, officials promised answers within weeks.",
+          "feed": "Circuit Weekly",
+          "category": "Tech",
+          "link": "https://example.com/busy-33",
+          "published": "2027-03-09T17:08:00+00:00"
+        },
+        {
+          "id": "busy-34",
+          "title": "Astrin railway faces protest",
+          "text": "In Astrin, engineers traced the fault to a cracked valve. At the railway, engineers traced the fault to a cracked valve.",
+          "feed": "Circuit Weekly",
+          "category": "Tech",
+          "link": "https://example.com/busy-34",
+          "published": "2027-03-09T16:40:00+00:00"
+        },
+        {
+          "id": "busy-35",
+          "title": "Eskham harvest faces protest",
+          "text": "In Eskham, neighbours described months of quiet planning. At the harvest, teachers brought three hundred pupils.",
+          "feed": "Garden Gate",
+          "category": "Food",
+          "link": "https://example.com/busy-35",
+          "published": "2027-03-09T16:07:00+00:00"
+        },
+        {
+          "id": "busy-36",
+          "title": "Dunmere museum faces protest",
+          "text": "In Dunmere, engineers traced the fault to a cracked valve. At the museum, volunteers gathered before sunrise with lanterns.",
+          "feed": "Tidepool Science",
+          "category": "Science",
+          "link": "https://example.com/busy-36",
+          "published": "2027-03-09T15:49:00+00:00"
+        },
+        {
+          "id": "busy-37",
+          "title": "Farrowby museum faces protest",
+          "text": "In Farrowby, volunteers gathered before sunrise with lanterns. At the museum, visitors queued along the embankment.",
+          "feed": "Garden Gate",
+          "category": "Food",
+          "link": "https://example.com/busy-37",
+          "published": "2027-03-09T15:34:00+00:00"
+        },
+        {
+          "id": "busy-38",
+          "title": "Dunmere council delayed",
+          "text": "In Dunmere, officials promised answers within weeks. At the council, teachers brought three hundred pupils.",
+          "feed": "Circuit Weekly",
+          "category": "Tech",
+          "link": "https://example.com/busy-38",
+          "published": "2027-03-09T14:53:00+00:00"
+        },
+        {
+          "id": "busy-39",
+          "title": "Corwick reservoir wins funding",
+          "text": "In Corwick, neighbours described months of quiet planning. At the reservoir, teachers brought three hundred pupils.",
+          "feed": "Civic Radio",
+          "category": "News",
+          "link": "https://example.com/busy-39",
+          "published": "2027-03-09T14:28:00+00:00"
+        },
+        {
+          "id": "busy-40",
+          "title": "Eskham choir faces protest",
+          "text": "In Eskham, volunteers gathered before sunrise with lanterns. At the choir, teachers brought three hundred pupils.",
+          "feed": "Garden Gate",
+          "category": "Food",
+          "link": "https://example.com/busy-40",
+          "published": "2027-03-09T14:10:00+00:00"
+        },
+        {
+          "id": "busy-41",
+          "title": "Eskham council faces protest",
+          "text": "In Eskham, engineers traced the fault to a cracked valve. At the council, engineers traced the fault to a cracked valve.",
+          "feed": "Tidepool Science",
+          "category": "Science",
+          "link": "https://example.com/busy-41",
+          "published": "2027-03-09T13:49:00+00:00"
+        },
+        {
+          "id": "busy-42",
+          "title": "Velmora museum delayed",
+          "text": "In Velmora, visitors queued along the embankment. At the museum, neighbours described months of quiet planning.",
+          "feed": "Tidepool Science",
+          "category": "Science",
+          "link": "https://example.com/busy-42",
+          "published": "2027-03-09T13:24:00+00:00"
+        },
+        {
+          "id": "busy-43",
+          "title": "Astrin harvest delayed",
+          "text": "In Astrin, officials promised answers within weeks. At the harvest, neighbours described months of quiet planning.",
+          "feed": "Civic Radio",
+          "category": "News",
+          "link": "https://example.com/busy-43",
+          "published": "2027-03-09T12:49:00+00:00"
+        },
+        {
+          "id": "busy-44",
+          "title": "Dunmere ferry closes early",
+          "text": "In Dunmere, critics called the timetable unrealistic. At the ferry, the budget doubled after a second survey.",
+          "feed": "Harbour Times - World",
+          "category": "News",
+          "link": "https://example.com/busy-44",
+          "published": "2027-03-09T12:35:00+00:00"
+        },
+        {
+          "id": "busy-45",
+          "title": "Farrowby harvest reopens",
+          "text": "In Farrowby, officials promised answers within weeks. At the harvest, the budget doubled after a second survey.",
+          "feed": "North Wire",
+          "category": "News",
+          "link": "https://example.com/busy-45",
+          "published": "2027-03-09T12:14:00+00:00"
+        },
+        {
+          "id": "busy-46",
+          "title": "Astrin council delayed",
+          "text": "In Astrin, volunteers gathered before sunrise with lanterns. At the council, officials promised answers within weeks.",
+          "feed": "Circuit Weekly",
+          "category": "Tech",
+          "link": "https://example.com/busy-46",
+          "published": "2027-03-09T11:39:00+00:00"
+        },
+        {
+          "id": "busy-47",
+          "title": "Farrowby council delayed",
+          "text": "In Farrowby, visitors queued along the embankment. At the council, volunteers gathered before sunrise with lanterns.",
+          "feed": "Garden Gate",
+          "category": "Food",
+          "link": "https://example.com/busy-47",
+          "published": "2027-03-09T11:17:00+00:00"
+        },
+        {
+          "id": "busy-48",
+          "title": "Eskham ferry wins funding",
+          "text": "In Eskham, critics called the timetable unrealistic. At the ferry, neighbours described months of quiet planning.",
+          "feed": "Garden Gate",
+          "category": "Food",
+          "link": "https://example.com/busy-48",
+          "published": "2027-03-09T10:49:00+00:00"
+        },
+        {
+          "id": "busy-49",
+          "title": "Eskham ferry sets record",
+          "text": "In Eskham, volunteers gathered before sunrise with lanterns. At the ferry, engineers traced the fault to a cracked valve.",
+          "feed": "Civic Radio",
+          "category": "News",
+          "link": "https://example.com/busy-49",
+          "published": "2027-03-09T10:34:00+00:00"
+        },
+        {
+          "id": "busy-50",
+          "title": "Dunmere ferry closes early",
+          "text": "In Dunmere, visitors queued along the embankment. At the ferry, engineers traced the fault to a cracked valve.",
+          "feed": "Harbour Times - World",
+          "category": "News",
+          "link": "https://example.com/busy-50",
+          "published": "2027-03-09T09:59:00+00:00"
+        },
+        {
+          "id": "busy-51",
+          "title": "Astrin orchard delayed",
+          "text": "In Astrin, critics called the timetable unrealistic. At the orchard, neighbours described months of quiet planning.",
+          "feed": "Harbour Times - World",
+          "category": "News",
+          "link": "https://example.com/busy-51",
+          "published": "2027-03-09T09:41:00+00:00"
+        },
+        {
+          "id": "busy-52",
+          "title": "Dunmere council wins funding",
+          "text": "In Dunmere, visitors queued along the embankment. At the council, engineers traced the fault to a cracked valve.",
+          "feed": "Civic Radio",
+          "category": "News",
+          "link": "https://example.com/busy-52",
+          "published": "2027-03-09T09:08:00+00:00"
+        },
+        {
+          "id": "busy-53",
+          "title": "Corwick orchard reopens",
+          "text": "In Corwick, the budget doubled after a second survey. At the orchard, critics called the timetable unrealistic.",
+          "feed": "North Wire",
+          "category": "News",
+          "link": "https://example.com/busy-53",
+          "published": "2027-03-09T08:53:00+00:00"
+        },
+        {
+          "id": "busy-54",
+          "title": "Farrowby railway faces protest",
+          "text": "In Farrowby, the budget doubled after a second survey. At the railway, teachers brought three hundred pupils.",
+          "feed": "Harbour Times - World",
+          "category": "News",
+          "link": "https://example.com/busy-54",
+          "published": "2027-03-09T08:23:00+00:00"
+        },
+        {
+          "id": "busy-55",
+          "title": "Farrowby ferry reopens",
+          "text": "In Farrowby, visitors queued along the embankment. At the ferry, teachers brought three hundred pupils.",
+          "feed": "North Wire",
+          "category": "News",
+          "link": "https://example.com/busy-55",
+          "published": "2027-03-09T07:55:00+00:00"
+        },
+        {
+          "id": "busy-56",
+          "title": "Eskham orchard sets record",
+          "text": "In Eskham, neighbours described months of quiet planning. At the orchard, engineers traced the fault to a cracked valve.",
+          "feed": "Civic Radio",
+          "category": "News",
+          "link": "https://example.com/busy-56",
+          "published": "2027-03-09T07:23:00+00:00"
+        },
+        {
+          "id": "busy-57",
+          "title": "Eskham ferry reopens",
+          "text": "In Eskham, the budget doubled after a second survey. At the ferry, the budget doubled after a second survey.",
+          "feed": "Circuit Weekly",
+          "category": "Tech",
+          "link": "https://example.com/busy-57",
+          "published": "2027-03-09T07:05:00+00:00"
+        },
+        {
+          "id": "busy-58",
+          "title": "Farrowby orchard faces protest",
+          "text": "In Farrowby, officials promised answers within weeks. At the orchard, visitors queued along the embankment.",
+          "feed": "Civic Radio",
+          "category": "News",
+          "link": "https://example.com/busy-58",
+          "published": "2027-03-09T06:45:00+00:00"
+        },
+        {
+          "id": "busy-59",
+          "title": "Astrin orchard closes early",
+          "text": "In Astrin, officials promised answers within weeks. At the orchard, volunteers gathered before sunrise with lanterns.",
+          "feed": "North Wire",
+          "category": "News",
+          "link": "https://example.com/busy-59",
+          "published": "2027-03-09T06:21:00+00:00"
+        }
+      ]
+    },
+    "expected": {
+      "stories": [
+        {
+          "id": "busy-09",
+          "score": 8.833333333333334,
+          "related": [
+            "busy-00",
+            "busy-02",
+            "busy-27",
+            "busy-39",
+            "busy-53"
+          ]
+        },
+        {
+          "id": "busy-11",
+          "score": 8.804166666666667,
+          "related": [
+            "busy-07",
+            "busy-19",
+            "busy-24",
+            "busy-28",
+            "busy-29",
+            "busy-36",
+            "busy-38",
+            "busy-44",
+            "busy-50",
+            "busy-52"
+          ]
+        },
+        {
+          "id": "busy-12",
+          "score": 8.782638888888888,
+          "related": [
+            "busy-14",
+            "busy-18",
+            "busy-20",
+            "busy-25",
+            "busy-45",
+            "busy-54",
+            "busy-55",
+            "busy-58"
+          ]
+        },
+        {
+          "id": "busy-16",
+          "score": 8.721527777777778,
+          "related": [
+            "busy-13",
+            "busy-33",
+            "busy-41",
+            "busy-49",
+            "busy-56",
+            "busy-57"
+          ]
+        },
+        {
+          "id": "busy-03",
+          "score": 7.9375,
+          "related": [
+            "busy-01",
+            "busy-05",
+            "busy-08",
+            "busy-21",
+            "busy-23",
+            "busy-30",
+            "busy-34",
+            "busy-43",
+            "busy-46",
+            "busy-51",
+            "busy-59"
+          ]
+        },
+        {
+          "id": "busy-17",
+          "score": 6.1930555555555555,
+          "related": [
+            "busy-06",
+            "busy-15",
+            "busy-42"
+          ]
+        }
+      ]
+    }
+  }
+]

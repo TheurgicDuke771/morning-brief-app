@@ -62,7 +62,7 @@ Each app has its own code for everything: service clients, storage, dedup, ranki
 1. **Preparing the models.** Convert each model to ONNX, shrink it (int8, or int4 for EmbeddingGemma 2), check it still matches the original, write its description file, upload it to the download host, and produce the credits for About & privacy.
 2. **Tuning "same story" matching.** Build labelled story pairs from real feeds (same story, related, unrelated, English–Español), then set each model's cut-offs. The same run confirms bge-small-en-v1.5 beats all-MiniLM-L6-v2 before it becomes Light.
 3. **Topic vectors.** One reference vector per topic for each model, shipped with the model.
-4. **Test cases.** Run the original `daily.py` on saved feed snapshots and record its picks for the Rules picker. Add cases for link cleanup, near-duplicates, "no repeats except Update", issue length and per-topic limits, plus reference model outputs so each app's ONNX setup can be checked.
+4. **Test cases.** Run the original `daily.py`'s rules on made-up feeds and record its picks for the Rules picker. Real feeds stay out of the repo, because they show what someone reads. Add cases for link cleanup, near-duplicates, "no repeats except Update", issue length and per-topic limits, plus reference model outputs so each app's ONNX setup can be checked.
 5. **Offline replay.** Replay a month of saved feeds to tune the weights (source weight, how fast older stories lose priority, variety, surprise picks). For v1.1, add simulated ratings and check that learning settles.
 6. **Test servers.** A Docker setup with FreshRSS, Miniflux, Readeck, Wallabag and Karakeep filled with sample data, so the apps can be tested against real APIs without touching real accounts.
 
@@ -279,7 +279,7 @@ Page-size presets come from the Python version's screen list (6", 6.8", 7", 8", 
 
 ## Milestones
 
-1. **Spec and test harness.** In `tools/`: turn `pick_top`, `pick_full`, `tech_brief` and `regional`'s output on saved feeds into test cases, and set up the Docker test servers. In each app: a test runner for `fixtures/`, wired into CI.
+1. **Spec and test harness.** In `tools/`: turn the picks of `pick_top`, `pick_full` and `tech_brief` on made-up feeds into test cases, and set up the Docker test servers. In each app: a test runner for `fixtures/`, wired into CI.
 2. **Core, in both apps.** Sources, normalising, full text, dedup L0–L1, the Rules picker, the reading history, storage and retention. A feature is done when both apps pass its test cases.
 3. **Apps.** Onboarding, Today, reader, same-story sheet, past issues, settings, write-back, PDF export. iOS and Android first, then macOS.
 4. **Smart mode.** ONNX Runtime benchmark on real devices, the model catalogue and download, L2 dedup, topic labels, the model-switch flow.

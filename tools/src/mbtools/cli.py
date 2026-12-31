@@ -28,8 +28,9 @@ def spec_check() -> None:
 @app.command("fixtures")
 def write_fixtures() -> None:
     """Regenerate the generated test cases in spec/fixtures."""
-    path = fixtures.write_rng()
-    typer.echo(f"wrote {path.relative_to(REPO)}")
+    for path in fixtures.write():
+        typer.echo(f"updated: {path.relative_to(REPO)}")
+    typer.echo("fixtures: up to date")
 
 
 @app.command()
