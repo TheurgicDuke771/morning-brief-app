@@ -1,0 +1,95 @@
+# One workflow, so branch protection can require a single check: "ci-ok".
+# Jobs for an area run only when that area or spec/ changed. Skipped jobs count as passing,
+# so the required check is always reported, even for docs-only PRs.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      apple: ${{ steps.diff.outputs.apple }}
+      android: ${{ steps.diff.outputs.android }}
+      tools: ${{ steps.diff.outputs.tools }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          # On main, run everything. On a PR, run the areas the PR touches.
+          if [ "$EVENT" = "pull_request" ]; then
+            files=$(git diff --name-only "origin/$BASE_REF...HEAD")
+          else
+            files="apple/ android/ tools/"
+          fi
+          echo "$files"
+          shared='^(spec/|\.github/workflows/ci\.yml$)'
+          for area in apple android tools; do
+            if echo "$files" | grep -qE "^$area/|$shared"; then
+              echo "$area=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "$area=false" >> "$GITHUB_OUTPUT"
+            fi
+          done
+
+  tools:
+    needs: changes
+    if: needs.changes.outputs.tools == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: lint, types, tests, spec validation, codegen up to date
+        working-directory: tools
+        run: uv run --locked mb check
+
+  apple-core:
+    needs: changes
+    if: needs.changes.outputs.apple == 'true'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: BriefCore tests (logic and shared test cases)
+        working-directory: apple/BriefCore
+        run: swift test
+
+  android-core:
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: core tests (logic and shared test cases)
+        working-directory: android
+        run: ./gradlew :core:test
+
+  ci-ok:
+    if: always()
+    needs: [changes, tools, apple-core, android-core]
+    runs-on: ubuntu-latest
+    steps:
+      - name: every job passed or was skipped
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for r in $RESULTS; do
+            case "$r" in success|skipped) ;; *) exit 1 ;; esac
+          done

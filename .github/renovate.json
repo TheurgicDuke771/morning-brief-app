@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "schedule": ["before 6am on monday"],
+  "packageRules": [
+    { "matchManagers": ["swift"], "groupName": "Swift packages" },
+    { "matchManagers": ["gradle"], "groupName": "Android libraries" },
+    { "matchManagers": ["pep621"], "groupName": "Python tools" },
+    { "matchManagers": ["github-actions"], "groupName": "GitHub Actions" },
+    { "matchPackageNames": ["/onnxruntime/"], "groupName": "ONNX Runtime (both apps)" }
+  ],
+  "vulnerabilityAlerts": { "schedule": ["at any time"] }
+}

@@ -1,0 +1,29 @@
+name: Feature
+description: Propose a new feature or a change in behaviour
+labels: [feature]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should the app do?
+      description: Describe the behaviour, not the code.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+    validations:
+      required: true
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: Platforms
+      options:
+        - label: Apple (iOS and macOS)
+        - label: Android
+  - type: textarea
+    id: cases
+    attributes:
+      label: Example inputs and expected results
+      description: These become the test cases in spec/fixtures.
