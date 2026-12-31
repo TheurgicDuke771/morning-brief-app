@@ -6,12 +6,12 @@ Read [docs/ENGINEERING.md](docs/ENGINEERING.md) before changing behaviour, and [
 
 ## Rules
 
-1. **Spec first.** A behaviour change starts in `spec/`: add or change test cases in `spec/fixtures/`, and constants, flags, schema or copy if needed. Then run `uv run mb codegen` in `tools/`.
+1. **Spec first.** A behaviour change starts in `spec/`: add or change test cases in `spec/fixtures/`, and constants, flags, data model or copy if needed. Then run `uv run mb codegen` in `tools/`.
 2. **Keep the apps in step.**
    - After changing behaviour in one app, either port it to the other app in the same session, or update that feature's status in `spec/features.yaml` and say clearly that the other app still needs it.
    - Never mark a platform `done` unless its test cases pass.
 3. **Same shape, same names.**
-   - Both apps have the modules core, data, ml, platform and ui.
+   - Both apps have the modules core, data, store, ml, platform and ui.
    - Types and functions keep the same names in both. When adding or renaming one, update [docs/glossary.md](docs/glossary.md).
 4. **`core` is pure.**
    - No UI, network, disk, system clock, time zone, locale or random source. They're all passed in.

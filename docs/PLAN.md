@@ -29,6 +29,8 @@ Native iOS, macOS and Android apps built from [morning-brief](https://github.com
 | Distribution | Release files on GitHub, no app stores (no Apple or Google developer account): a signed APK for Android, a disk image (`.dmg`) for macOS (opened once with "Open Anyway"), and an `.ipa` for iPhone that users sideload with SideStore or AltStore. Every release has a checksum file and a build attestation. Details in ENGINEERING.md, "Releases". |
 | Where the issue is built | On the device. No server component: the existing Python morning-brief already covers the self-hosted server case. |
 
+The libraries and tools on each platform are in ENGINEERING.md, "Tech stack".
+
 ## Open decisions
 
 None blocking. Small ones are noted where they come up.
@@ -41,12 +43,12 @@ One repo:
 apple/     one Xcode project with iOS and macOS targets; Swift, SwiftUI
 android/   Kotlin, Jetpack Compose
 tools/     Python, development only; never ships in the apps
-spec/      the shared source of truth: test cases, constants, flags, database schema, UI copy
+spec/      the shared source of truth: test cases, constants, flags, data model, UI copy
 ```
 
 How the two apps are kept in step (feature registry, generated files, CI, releases) is in [ENGINEERING.md](ENGINEERING.md).
 
-Each app has its own code for everything: service clients, storage, dedup, ranking, learning, running the model, PDF export. Both store data in SQLite (GRDB on Apple, Room on Android) with the same schema, and run models with ONNX Runtime (its Swift package on Apple, `onnxruntime-android` on Android).
+Each app has its own code for everything: service clients, storage, dedup, ranking, learning, running the model, PDF export. Each stores data its platform's way (SwiftData on Apple, Room on Android), and both run models with ONNX Runtime (its Swift package on Apple, `onnxruntime-android` on Android).
 
 **Keeping the two apps in step.** The logic exists twice, so the tests are the spec:
 - Every rule has a test case in `spec/fixtures/`: feeds in, expected issue out. Both apps' CI runs every case, and a change can't merge unless both pass.
@@ -116,7 +118,7 @@ The Python version's separate second-language section (`REGIONAL_*`) is gone. It
 2. **Full text.** Use the first of these that exists:
    - a read-later copy of the article;
    - the feed's full content;
-   - the article page, with only the article kept (Readability: Readability4J on Android, Readability.js in a hidden web view on Apple).
+   - the article page, with only the article kept (Readability.js in a hidden web view, on both platforms).
 3. **Dedup, cheapest first:**
    - L0, same link: compare links after stripping tracking parameters (`utm_*`, `fbclid`, `gclid` …), AMP versions and trailing slashes; also compare GUIDs.
    - L1, near-identical text: MinHash or SimHash on the normalised title and opening, to catch wire copies.

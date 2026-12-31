@@ -27,7 +27,7 @@ Each release has a `SHA256SUMS` file with a minisign signature, plus a GitHub bu
 ```
 apple/     iOS and macOS app (Swift, SwiftUI); BriefCore is the logic package
 android/   Android app (Kotlin, Jetpack Compose); core is the logic module
-spec/      the shared source of truth: features, constants, flags, schema, copy, test cases
+spec/      the shared source of truth: features, constants, flags, data model, copy, test cases
 tools/     Python, development only: code generation, test cases, model preparation
 docs/      plan, engineering guide, decision records
 ```
