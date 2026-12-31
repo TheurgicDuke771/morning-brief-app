@@ -1,8 +1,9 @@
-"""Generates Swift and Kotlin source from spec/constants.yaml and spec/flags.yaml.
+"""Generates Swift and Kotlin source, and the Apple apps' text, from spec/.
 
-Names are the same in both languages: `issue.reading_minutes` becomes
-`SpecConstants.Issue.readingMinutes`. UI copy is not generated yet: its files belong to
-the app projects, which don't exist yet.
+Constants and flags have the same names in both languages: `issue.reading_minutes` becomes
+`SpecConstants.Issue.readingMinutes`. UI copy goes into a String Catalog, where Xcode makes
+a checked name for each key: `app.name` is `Text(.appName)`. Android's string file is not
+generated yet: it belongs to the app module, which doesn't exist yet.
 """
 
 import json
@@ -17,6 +18,8 @@ Lang = Literal["swift", "kotlin"]
 
 SWIFT_DIR = Path("apple/BriefCore/Sources/BriefCore/Generated")
 KOTLIN_DIR = Path("android/core/src/main/kotlin/app/morningbrief/core/generated")
+APPLE_STRINGS_DIR = Path("apple/MorningBrief/Generated")
+GENERATED_DIRS = (SWIFT_DIR, KOTLIN_DIR, APPLE_STRINGS_DIR)
 
 KEY = re.compile(r"[a-z][a-z0-9]*(_[a-z0-9]+)*")
 INT32_MAX = 2**31 - 1
@@ -109,6 +112,42 @@ def render(name: str, source: str, values: dict[str, Any], lang: Lang) -> str:
     return "\n".join([*head, *block]) + "\n"
 
 
+def texts(strings: dict[str, dict[str, str]], platform: str) -> dict[str, str]:
+    """Each key's text on a platform: its own if it has one, otherwise the English text."""
+    names: dict[str, str] = {}
+    result: dict[str, str] = {}
+    for key, entry in strings.items():
+        name = camel(key.replace(".", "_"))
+        if name in names:
+            raise ValueError(f"strings: '{names[name]}' and '{key}' both become '{name}'")
+        names[name] = key
+        if "en" not in entry or not set(entry) <= {"en", "apple", "android"}:
+            raise ValueError(f"strings: {key}: needs 'en', and may have 'apple' and 'android'")
+        for text in entry.values():
+            if not isinstance(text, str) or not text.strip():  # pyright: ignore[reportUnnecessaryIsInstance]
+                raise ValueError(f"strings: {key}: must be text")
+            if "%" in text:
+                raise ValueError(f"strings: {key}: values inside a text aren't supported yet")
+        result[key] = entry.get(platform, entry["en"])
+    return result
+
+
+def string_catalog(strings: dict[str, dict[str, str]]) -> str:
+    """Laid out the way Xcode saves it, so opening the file there doesn't change it."""
+    entries = {
+        key: {
+            "extractionState": "manual",
+            "localizations": {"en": {"stringUnit": {"state": "translated", "value": text}}},
+        }
+        for key, text in texts(strings, "apple").items()
+    }
+    catalog = {"sourceLanguage": "en", "strings": entries, "version": "1.1"}
+    return (
+        json.dumps(catalog, indent=2, separators=(",", " : "), sort_keys=True, ensure_ascii=False)
+        + "\n"
+    )
+
+
 def outputs(spec: Path = SPEC) -> dict[Path, str]:
     """Every generated file, as a path relative to the repo, and its content."""
     constants = cast(dict[str, Any], load(spec / "constants.yaml"))
@@ -127,6 +166,8 @@ def outputs(spec: Path = SPEC) -> dict[Path, str]:
     for name, source, values in sources:
         files[SWIFT_DIR / f"{name}.swift"] = render(name, source, values, "swift")
         files[KOTLIN_DIR / f"{name}.kt"] = render(name, source, values, "kotlin")
+    strings = cast(dict[str, dict[str, str]], load(spec / "strings" / "en.yaml"))
+    files[APPLE_STRINGS_DIR / "Localizable.xcstrings"] = string_catalog(strings)
     return files
 
 
@@ -136,7 +177,7 @@ def stale(repo: Path = REPO, spec: Path = SPEC) -> list[Path]:
     wrong = {
         p for p, text in want.items() if not (repo / p).exists() or (repo / p).read_text() != text
     }
-    found = {f.relative_to(repo) for d in (SWIFT_DIR, KOTLIN_DIR) for f in (repo / d).glob("*.*")}
+    found = {f.relative_to(repo) for d in GENERATED_DIRS for f in (repo / d).glob("*.*")}
     return sorted(wrong | (found - set(want)))
 
 
