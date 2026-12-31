@@ -6,4 +6,4 @@
 - **Test cases** in `spec/fixtures/` are read straight from the repo by `BriefCoreTests`; don't copy them into the package.
 - **Generated files** live in `Sources/BriefCore/Generated/` and are never edited by hand.
 - **Run before saying you're done:** `cd apple/BriefCore && swift test`.
-- **Formatting:** swift-format; lint with SwiftLint once they're set up in CI.
+- **Formatting:** swift-format, for linting too, once it's set up in CI.

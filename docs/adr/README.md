@@ -11,3 +11,4 @@ Short records of significant decisions. Add one per decision, numbered, and neve
 | 0005 | [MIT licence, permissive dependencies only](0005-mit-licence.md) | 2026-12-31 |
 | 0006 | [Release files on GitHub, no app stores](0006-github-release-files.md) | 2026-12-31 |
 | 0007 | [Native design style on each platform](0007-native-design-per-platform.md) | 2026-12-31 |
+| 0008 | [Each app uses its platform's own storage](0008-platform-storage.md) | 2026-12-31 |

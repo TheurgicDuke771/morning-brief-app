@@ -9,7 +9,7 @@
 ## Feature
 
 - Feature ID: F-
-- [ ] `spec/` changed (test cases, constants, flags, schema or copy), and generated files are up to date
+- [ ] `spec/` changed (test cases, constants, flags, data model or copy), and generated files are up to date
 - [ ] The other app needs the same change: done in this PR / tracked in #
 
 ## Checks

@@ -20,7 +20,7 @@ Thanks for helping. This project is two native apps, Swift for iPhone and Mac an
 
 ## How a change flows
 
-1. **Spec first.** If behaviour changes, change `spec/` first: the test cases in `spec/fixtures/`, constants, flags, schema or copy. Then run `uv run mb codegen` in `tools/` to regenerate the files both apps use.
+1. **Spec first.** If behaviour changes, change `spec/` first: the test cases in `spec/fixtures/`, constants, flags, data model or copy. Then run `uv run mb codegen` in `tools/` to regenerate the files both apps use.
 2. **Then each app.** Implement the change in `apple/` and `android/`, in the same PR or in follow-up PRs that name the same feature ID. Set your platform's status in `spec/features.yaml` to `done` only when its test cases pass.
 3. **Both apps keep the same names** for modules, types and functions. See [docs/glossary.md](docs/glossary.md).
 

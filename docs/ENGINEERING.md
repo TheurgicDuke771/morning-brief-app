@@ -7,7 +7,7 @@ The product plan is in [PLAN.md](PLAN.md). This document covers how the code is 
 ## Principles
 
 1. **The spec comes first.** Behaviour is defined once, in `spec/`, as data and test cases. Code in either app is an implementation of the spec, never the source of truth.
-2. **Share data, not code.** Anything that can be a file is a file: constants, defaults, the database schema, English UI copy, model description files. Both apps generate or load their copy from it.
+2. **Share data, not code.** Anything that can be a file is a file: constants, defaults, the description of the data model, English UI copy, model description files. Both apps generate or load their copy from it.
 3. **Same shape in both apps.** The same modules, type names and function names, so a change in one app maps line by line to the other.
 4. **Predictable by construction.** The issue-building logic gives the same output for the same input, in both apps, on every run.
 5. **CI enforces it.** No rule in this document relies on someone remembering it.
@@ -23,7 +23,7 @@ spec/         the shared source of truth
   features.yaml   every feature, its test cases and its status per platform
   constants.yaml  weights, quotas, defaults, topic list, settings keys
   flags.yaml      build-time feature flags
-  schema/         SQL migrations for the shared database schema
+  model/          description of the stored data (no shared database schema)
   strings/        English UI copy, with platform overrides
   fixtures/       test cases: input JSON and expected output JSON
   licence-exceptions.yaml  dependencies allowed despite the licence check, with reasons
@@ -34,6 +34,61 @@ docs/         PLAN.md, ENGINEERING.md, glossary, dependencies, release checklist
 AGENTS.md     working rules for coding agents; each area has its own
 CLAUDE.md     imports AGENTS.md, plus Claude-specific notes
 ```
+
+## Tech stack
+
+The rule: use the platform's own option where there is one. Where a choice isn't the platform's own, or there were real alternatives, the reason is in the cell. **NA** means not applicable. Windows and Linux are v2.
+
+| Area | iPhone | Mac | Android | Windows (v2) | Linux (v2) | Development |
+|---|---|---|---|---|---|---|
+| Language | Swift 6.4 | Swift 6.4 | Kotlin 2.5 | Kotlin: reuses Android's code | Kotlin: reuses Android's code | Python 3.15 |
+| Build tools | Xcode 27, Swift packages | Xcode 27, Swift packages | Android Studio, Gradle, JDK 25 (LTS); compiled code targets Java 17, so newer library calls that phones lack don't compile | Gradle, Compose Multiplatform | Gradle, Compose Multiplatform | uv: one tool for Python, libraries and the lock file |
+| Minimum OS | iOS 26: first with Liquid Glass, so no second design | macOS 26: same reason; also the last release for Intel Macs | Android 10 (API 29): saves PDFs to Downloads with no permission | decided in v2 | decided in v2 | NA |
+| UI | SwiftUI, Liquid Glass | SwiftUI, Liquid Glass, three columns | Jetpack Compose, Material 3 Expressive | Compose, styled like Fluent: WinUI 3 would mean a third copy of the logic | Compose, styled like GNOME: GTK would mean another copy of the logic | NA |
+| App state | Observation | Observation | ViewModel, StateFlow, coroutines | StateFlow, coroutines | StateFlow, coroutines | NA |
+| Wiring | hand-written `AppContainer`, SwiftUI environment | same as iPhone | hand-written `AppContainer`: a dozen services don't need Hilt, which also can't be used in the JVM modules | same as Android | same as Android | NA |
+| Networking | URLSession | URLSession | OkHttp: `HttpURLConnection` is clumsy; OkHttp runs in the JVM modules too | OkHttp | OkHttp | NA |
+| JSON | Codable | Codable | kotlinx.serialization: Kotlin's own, checked at compile time | kotlinx.serialization | kotlinx.serialization | standard library |
+| Feeds and OPML | own parser on `XMLParser`: feed libraries differ on odd feeds; ours pass the same test cases | same as iPhone | own parser on the JDK's SAX parser: same reason | same as Android | same as Android | feed test cases |
+| Database | SwiftData | SwiftData | Room on Android's built-in SQLite | Room with a bundled SQLite: Windows has none to use | Room with a bundled SQLite: distributions differ | data model description in `spec/model/` |
+| Settings | UserDefaults | UserDefaults | DataStore | DataStore | DataStore | default values in `spec/` |
+| Credentials | Keychain | Keychain | Android Keystore | Credential Manager | Secret Service (libsecret) | NA |
+| Background work | `BGTaskScheduler` | `NSBackgroundActivityScheduler` | WorkManager | decided in v2 | decided in v2 | NA |
+| Full text | Readability.js in `WKWebView`: no public system API extracts an article | same as iPhone | Readability.js in the system WebView: same script as Apple, so the same article text | Readability4J: Compose desktop has no system web view | Readability4J: same reason | NA |
+| Reader | `WKWebView` | `WKWebView` | system WebView | decided in v2 | decided in v2 | NA |
+| PDF export | `WKWebView.createPDF`, to Files | `WKWebView.createPDF`, to Downloads | WebView through `PrintDocumentAdapter`, to Downloads | decided in v2 | decided in v2 | page sizes in `spec/` |
+| Images | URLSession, `URLCache` | URLSession, `URLCache` | Coil 3: Compose has no web image loader | Coil 3 | Coil 3 | NA |
+| Models | ONNX Runtime, using Core ML: one model format on every platform ([ADR 0002](adr/0002-onnx-runtime.md)) | same as iPhone | ONNX Runtime: same reason | ONNX Runtime (Java) | ONNX Runtime (Java) | PyTorch, transformers, optimum: Hugging Face's own route to ONNX |
+| Localisation | String Catalog, Foundation formatters | same as iPhone | string resources, `android.icu` formatters | decided in v2 | decided in v2 | English source in `spec/strings/` |
+| Logging | OSLog | OSLog | Logcat | JDK logging | JDK logging | NA |
+| Unit tests | Swift Testing | Swift Testing | JUnit 6, kotlin-test: the standard JVM tools | JUnit 6 | JUnit 6 | pytest; hypothesis for random inputs |
+| UI tests | XCUITest | XCUITest | Compose UI tests | Compose UI tests | Compose UI tests | NA |
+| Screenshot tests | swift-snapshot-testing: Xcode has no screenshot comparison; never shipped | same as iPhone | Compose Preview Screenshot Testing: Google's own | NA | NA | NA |
+| Lint and format | swift-format: included with Xcode | swift-format | Android Lint; ktlint, because Kotlin has no official command-line formatter | ktlint | ktlint | ruff, pyright |
+| Test servers | shared | shared | shared | shared | shared | Docker: FreshRSS, Miniflux, Readeck, Wallabag, Karakeep |
+
+Packaging and updates are under [Releases](#releases-cd).
+
+**Python and the model tools.** ONNX Runtime had no Python 3.15 build when this was written (December 2026), and `onnxruntime-extensions` stopped at 3.13. Nothing uses them before milestone 4. If they still lag then, the `mb models` commands get their own uv project on an older Python, and the rest of `tools/` stays on 3.15.
+
+### Wiring: `AppContainer`
+
+Each app has one `AppContainer`, created at launch. It builds the long-lived objects (database, HTTP client, service clients, embedder) and passes them on through constructors. On Android it supplies the ViewModels; on Apple, SwiftUI's environment hands it to the views. Tests pass in fakes the same way, such as a fixed clock. If the wiring outgrows this, Hilt is Google's own next step on Android.
+
+### Storage
+
+The two apps never open each other's database, so they share a description of the data ([spec/model/](../spec/model/README.md)), not a schema. See [ADR 0008](adr/0008-platform-storage.md).
+
+- **Apple, `BriefStore`:** SwiftData and UserDefaults. It is separate from `BriefData` because SwiftData exists only on Apple systems, and `BriefData` must build on Linux for the Docker tests. Article HTML uses `@Attribute(.externalStorage)`, which keeps it out of the database rows.
+- **Android, `:store`:** Room and DataStore. It is a Kotlin Multiplatform module with an Android part and a desktop part, because Room can use Android's built-in SQLite only from Android code. The entities and queries are common to both.
+- **Migrations:** each app has its own (SwiftData versioned schemas, Room migrations), and every change to a stored type comes with a migration test.
+- **Android's SQLite version varies by phone.** Google recommends bundling SQLite for that reason; we use the built-in one to stay native and keep the app small. So `:store` tests also run on an Android 10 emulator, the oldest version we support.
+
+### Localisation
+
+- Dates, relative times, numbers, lists, plurals and right-to-left layout come from each platform's own formatters and resources. We write none of our own.
+- `core` never formats text for display. It returns values, and `ui` formats them.
+- `spec/strings/en.yaml` generates each platform's native string files. When translations are added after v1, translators should work in those native files, and the generator then stops writing them.
 
 ## How features stay in sync
 
@@ -55,7 +110,7 @@ A platform-only feature lists one platform: for example the Mac three-column lay
 ### The life of a feature
 
 1. **Issue.** Open a GitHub issue from the feature template. It gets an ID and one checkbox per platform.
-2. **Spec PR.** Add the registry entry with status `planned`, the test cases, and any new constants, schema migration or copy. This merges first. Test cases for features a platform hasn't built yet are skipped on that platform, so `main` stays green.
+2. **Spec PR.** Add the registry entry with status `planned`, the test cases, and any new constants, data model change or copy. This merges first. Test cases for features a platform hasn't built yet are skipped on that platform, so `main` stays green.
 3. **Platform PRs, in either order.** Each implements the feature and sets its own platform's status to `done`. Once a status says `done`, CI runs that feature's test cases on that platform and they must pass.
 4. **Release gate.** A release fails if any feature listed for both platforms is `done` on one and not the other, unless it is behind a flag that is off in that release (see below).
 
@@ -72,12 +127,9 @@ Flags are local and decided at build time. There is no remote config, because th
 | `constants.yaml` | `SpecConstants.swift` | `SpecConstants.kt` |
 | `flags.yaml` | `Flags.swift` | `Flags.kt` |
 | `strings/en.yaml` | `Localizable.xcstrings` | `res/values/strings.xml` |
-| `schema/*.sql` | migrations run by GRDB | migrations run by Room (`execSQL`) |
 | `fixtures/**/*.json` | bundled into BriefCore tests | bundled into core tests |
 
 Generators live in `tools/codegen/`. Generated files are committed. CI regenerates them and fails if anything differs.
-
-**Schema check.** Each app's tests build a fresh database through its own migrations, dump the schema, and compare it with `spec/schema/expected.sql`. Room keeps its own entity classes, so this check is what stops them drifting from the shared schema.
 
 ### How test cases run
 
@@ -102,13 +154,14 @@ Both apps use the same modules:
 | Module | Contents | May depend on |
 |---|---|---|
 | core | dedup, ranking, learning, issue rules, URL cleanup | standard library only |
-| data | service clients, storage, sync, write-back | core |
+| data | service clients, feed parsing, write-back | core |
+| store | database and settings | core |
 | ml | the embedder (ONNX Runtime), model download | core |
 | platform | Keychain or Keystore, background work, PDF export, file access | core |
 | ui | SwiftUI or Compose screens | all of the above |
 
 - The build enforces the boundaries: Swift package targets on Apple, Gradle modules on Android. `core` cannot import UIKit, Foundation networking, Android SDK classes or a database.
-- On Android, `core`, `data` and `ml` are plain Kotlin/JVM Gradle modules, not Android library modules, so they can't import `android.*` at all. Storage uses a library that also runs on the desktop JVM (Room's multiplatform version with its bundled SQLite driver, or SQLDelight), and networking uses OkHttp. This keeps the v2 Windows and Linux app, which reuses these modules, a UI-only job. Anything Android-specific (Keystore, WorkManager, MediaStore) lives in `platform`.
+- On Android, `core`, `data` and `ml` are plain Kotlin/JVM Gradle modules, not Android library modules, so they can't import `android.*` at all. Networking uses OkHttp, which runs there too. `store` is a Kotlin Multiplatform module with an Android and a desktop part (see "Storage"). This keeps the v2 Windows and Linux app, which reuses these modules, mostly a UI job. Anything Android-specific (Keystore, WorkManager, MediaStore) lives in `platform`.
 - Types and functions keep the same names in both apps (`IssueBuilder.build`, `Deduper.group`, `Learner.update`), listed in `docs/glossary.md`. When a name changes, it changes in both.
 
 ### Determinism rules for `core`
@@ -149,8 +202,8 @@ CI measures these and fails if a PR goes over:
 
 ### Lint and format
 
-- **Apple:** swift-format and SwiftLint.
-- **Android:** ktlint, detekt and Android Lint.
+- **Apple:** swift-format.
+- **Android:** ktlint and Android Lint.
 - **Python:** ruff and pyright.
 
 All of these run in a pre-commit hook and in CI. Warnings fail CI.
@@ -183,7 +236,7 @@ Which jobs run depends on which paths changed. Any change under `spec/` runs bot
 | apple-app | `apple/`, `spec/` | macOS | lint, build iOS and macOS, unit and snapshot tests |
 | apple-data | `apple/` data module, `spec/` | Linux | build on Linux, client tests against the Docker servers |
 | android-core | `android/core`, `spec/` | Linux | JVM tests (logic and shared test cases) |
-| android-app | `android/`, `spec/` | Linux | lint, detekt, unit and snapshot tests, build the app bundle, client tests against Docker |
+| android-app | `android/`, `spec/` | Linux | lint, unit and snapshot tests, build the app bundle, client tests against Docker |
 | parity | every PR | Linux | posts the feature status table and any new gaps to the PR summary |
 | nightly | schedule | both | differential tests, model checks, UI smoke tests, licence and dependency audit |
 
@@ -206,6 +259,11 @@ gh api repos/{owner}/{repo}/rulesets --method POST --input .github/rulesets/main
 # later changes: PUT repos/{owner}/{repo}/rulesets/<id> with the same file
 ```
 
+**Repo settings** that live on GitHub, not in a file:
+- squash is the only merge method (the title comes from the PR, the message from its commits), and branches are deleted after merging;
+- secret scanning and push protection are on;
+- maintainers keep "Keep my email addresses private" on in their GitHub account, because a merge on the website is stamped with the account's email.
+
 ## Releases (CD)
 
 The apps aren't in any app store. Every release is a set of files on a GitHub Release in this repo, built and signed by CI.
@@ -214,6 +272,8 @@ The apps aren't in any app store. Every release is a set of files on a GitHub Re
 - Android, macOS and iPhone share one version number, for example 1.4.0, and the release notes are generated from the same commits.
 - Build numbers come from the CI run number.
 - A tag `v1.4.0` starts the release workflow, but only after the release gate passes: no parity gaps, and every flag that is on is done on every platform it lists.
+
+**App ID:** `io.github.theurgicduke771.morningbrief` on every platform. It can't change after the first release without breaking updates.
 
 ### What each release contains
 
@@ -267,6 +327,7 @@ Release builds are signed only in CI, never on a laptop. The signing workflow ru
 
 ### Models
 
+- Models are hosted on GitHub Releases for v1: the same place, checksums and attestations as the apps, and files up to 2 GB fit every model on the lists. Revisit if the list grows.
 - Models are released separately from the app, under their own tags (`models-2027.01`) in this repo.
 - `tools/` publishes each model with its description file and checksum, and updates a model list that the app downloads.
 - Each description file has a format version, and the app ignores models whose format it doesn't understand.
@@ -297,7 +358,3 @@ Release builds are signed only in CI, never on a laptop. The signing workflow ru
 - **Before calling a change done:** run that app's `core` tests and its shared test cases.
 
 Porting goes well with this setup. Once a feature passes its test cases on one platform, porting it to the other with the same names, then running the same test cases, is a well-defined task.
-
-## Open decisions
-
-1. **Model host.** Recommended: GitHub Releases in this repo, next to the app releases (files up to 2 GB each, so even the 610 MB model fits). The alternative is Hugging Face. Either way, every download is checked against its checksum.

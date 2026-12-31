@@ -24,6 +24,6 @@ Copy into the release PR or issue and tick each line.
 ## Smoke test on each platform
 
 - [ ] Fresh install: setup, then build the first issue.
-- [ ] Read an article, rate it, open the same-story sheet.
+- [ ] Read an article, save it, open the same-story sheet.
 - [ ] Export a PDF to the default folder.
 - [ ] The update check shows the new version on the previous release.
