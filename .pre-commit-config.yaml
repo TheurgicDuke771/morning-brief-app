@@ -46,5 +46,5 @@ repos:
         name: generated files up to date
         entry: uv run --project tools mb codegen --check
         language: system
-        files: ^(spec|tools)/
+        files: ^(spec|tools)/|/[Gg]enerated/
         pass_filenames: false
