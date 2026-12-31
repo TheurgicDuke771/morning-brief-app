@@ -48,3 +48,34 @@ services:
     environment: { POSTGRES_USER: miniflux, POSTGRES_PASSWORD: test-password }
     tmpfs: [/var/lib/postgresql]
     healthcheck: { test: pg_isready -U miniflux, interval: 1s, retries: 60 }
+
+  readeck:
+    image: codeberg.org/readeck/readeck:0.23.6@sha256:1bc8b0ad2c43fff8bababce4b586e5eaa1a0ad835abdbfadeeaef3330956d90d
+    command: readeck serve -config /config.toml
+    environment: { READECK_DATA_DIRECTORY: /tmp/readeck, READECK_SECRET_KEY: for-tests-only-0123456789abcdef0123456789 }
+    configs: [{ source: readeck, target: /config.toml }]
+    ports: ["127.0.0.1:8483:8000"]
+    depends_on: { site: { condition: service_healthy } }
+    healthcheck: { test: ["CMD", "readeck", "healthcheck", "-config", "/config.toml"], interval: 1s, retries: 60 }
+
+  wallabag:
+    image: wallabag/wallabag:2.6.19@sha256:957dd984804462367132482c37d7bd1512cabe8a9503ec22e06efddc2872942b
+    environment: { SYMFONY__ENV__DOMAIN_NAME: "http://localhost:8484" }
+    ports: ["127.0.0.1:8484:80"]
+    depends_on: { site: { condition: service_healthy } }
+    healthcheck: { test: curl -fsS http://localhost/api/info, interval: 1s, retries: 120 }
+
+  karakeep:
+    image: ghcr.io/karakeep-app/karakeep:0.36.0@sha256:b6edd18580d4db13093fcddc6cd1fafc9787524a265c4060352f34c91ca8c9d2
+    environment:
+      DATA_DIR: /data
+      NEXTAUTH_SECRET: for-tests-only-0123456789abcdef0123456789
+      NEXTAUTH_URL: http://localhost:8485
+      CRAWLER_ALLOWED_INTERNAL_HOSTNAMES: site.test
+    ports: ["127.0.0.1:8485:3000"]
+    tmpfs: [/data]
+    depends_on: { site: { condition: service_healthy } }
+    healthcheck: { test: "wget -qO- http://127.0.0.1:3000/api/health", interval: 1s, retries: 120 }
+
+configs:
+  readeck: { file: readeck.toml }

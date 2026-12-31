@@ -1,0 +1,3 @@
+# Lets Readeck save pages from the made-up news sites, which are on a private address.
+[extractor]
+denied_ips = []
