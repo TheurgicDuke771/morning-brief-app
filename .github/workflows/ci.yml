@@ -19,6 +19,7 @@ jobs:
       apple: ${{ steps.diff.outputs.apple }}
       android: ${{ steps.diff.outputs.android }}
       tools: ${{ steps.diff.outputs.tools }}
+      servers: ${{ steps.diff.outputs.servers }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,7 +34,7 @@ jobs:
             files=$(git diff --name-only "origin/$BASE_REF...HEAD")
           else
             # One path per line: the area checks below match at the start of a line.
-            files=$(printf '%s\n' apple/ android/ tools/)
+            files=$(printf '%s\n' apple/ android/ tools/ tools/servers/)
           fi
           echo "$files"
           shared='^(spec/|\.github/workflows/ci\.yml$)'
@@ -44,6 +45,13 @@ jobs:
               echo "$area=false" >> "$GITHUB_OUTPUT"
             fi
           done
+          # The test servers are large downloads, so only for what they are built from.
+          servers='^tools/(servers/|src/mbtools/(__init__|cli|servers|site)\.py$|pyproject\.toml$|uv\.lock$)'
+          if echo "$files" | grep -qE "$servers|^\.github/workflows/ci\.yml$"; then
+            echo "servers=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "servers=false" >> "$GITHUB_OUTPUT"
+          fi
 
   hooks:
     runs-on: ubuntu-latest
@@ -63,6 +71,24 @@ jobs:
       - name: lint, types, tests, spec validation, codegen up to date
         working-directory: tools
         run: uv run --locked mb check
+
+  servers:
+    needs: changes
+    if: needs.changes.outputs.servers == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: start and fill the test servers
+        working-directory: tools
+        run: uv run --locked mb servers up
+      - name: read them back through their APIs
+        working-directory: tools
+        run: uv run --locked mb servers check
+      - name: server logs
+        if: failure()
+        run: docker compose -f tools/servers/compose.yaml logs --tail 50
 
   apple-core:
     needs: changes
@@ -91,7 +117,7 @@ jobs:
 
   ci-ok:
     if: always()
-    needs: [changes, hooks, tools, apple-core, android-core]
+    needs: [changes, hooks, tools, servers, apple-core, android-core]
     runs-on: ubuntu-latest
     steps:
       - name: every job passed or was skipped
