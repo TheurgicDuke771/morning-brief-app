@@ -15,7 +15,7 @@ Thanks for helping. This project is two native apps, Swift for iPhone and Mac an
 | Git hooks | [uv](https://docs.astral.sh/uv/) | `uv tool install pre-commit && pre-commit install` |
 | `tools/` | [uv](https://docs.astral.sh/uv/) | `cd tools && uv sync` |
 | `apple/` | Xcode 27 (the BriefCore package also builds with the Swift command-line tools) | `cd apple/BriefCore && swift test` |
-| `android/` | JDK 21; Android Studio for the app module | `cd android && ./gradlew :core:test` |
+| `android/` | JDK 25; Android Studio for the app module | `cd android && ./gradlew :core:test` |
 | Test servers | Docker | `cd tools && uv run mb servers up` (once the tools exist) |
 
 ## How a change flows
