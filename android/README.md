@@ -15,4 +15,4 @@ Kotlin and Jetpack Compose.
 ./gradlew :core:test
 ```
 
-Needs JDK 21.
+Needs JDK 25. The compiled code targets Java 17, and the compiler rejects newer Java library calls.
