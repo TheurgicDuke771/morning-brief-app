@@ -21,6 +21,7 @@ Models are downloaded by the app, not stored in this repository. Each model's li
 | File | Component | Licence | Copyright |
 |---|---|---|---|
 | `android/gradlew`, `android/gradlew.bat`, `android/gradle/wrapper/gradle-wrapper.jar` | Gradle Wrapper | Apache-2.0 | © 2015 the original authors |
+| `tools/reference/morning-brief/` | morning-brief, unmodified copy at commit `e6dc550` (development only, not shipped) | MIT | © 2026 The Morning Brief contributors |
 
 ## Used only for development and tests (not shipped)
 

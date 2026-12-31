@@ -1,0 +1,7 @@
+requests
+beautifulsoup4
+lxml
+Pillow
+PyQt6
+PyQt6-WebEngine
+pypdf>=5
