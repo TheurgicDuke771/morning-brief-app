@@ -67,12 +67,14 @@
   fixtures: [learn-rules/*]
   platforms: [apple, android]
   status: {apple: planned, android: planned}
+  since: 1.1.0
 
 - id: F-012
   name: Smart-mode learner
   fixtures: [learn-smart/*]
   platforms: [apple, android]
   status: {apple: planned, android: planned}
+  since: 1.1.0
 
 - id: F-013
   name: Second language mixed in, with the version-to-show setting

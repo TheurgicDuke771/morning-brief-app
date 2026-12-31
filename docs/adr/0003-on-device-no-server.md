@@ -13,4 +13,4 @@ Everything runs on the device. The apps talk only to the user's own services, ar
 
 ## Consequences
 
-Works for anyone with no server to run. Credentials stay in the Keychain or Keystore. Sync between devices is a separate feature (v1.2).
+Works for anyone with no server to run. Credentials stay in the Keychain or Keystore. Sync between devices is a separate feature (v1.3).

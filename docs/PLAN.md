@@ -9,10 +9,10 @@ Native iOS, macOS and Android apps built from [morning-brief](https://github.com
 | Delivery time | No fixed time. The issue is built when the app is opened. |
 | LLM | None. No generated summaries. Every word shown comes from the source. |
 | Picking | The user chooses **Rules** (no model) or **Smart** (on-device embeddings), and in Smart mode which model. |
-| Learning from feedback | In v1, in both picker modes. |
+| Learning from feedback | In v1.1, in both picker modes: like/dislike as an opt-in, off by default. v1 has no ratings and no learning. |
 | Write back to services | Yes, where the service allows it: mark stories read in the feed service, archive finished saved articles in the read-later service. |
 | Repeats | A story is never repeated on a later day, unless it has moved on, in which case it comes back marked "Update". |
-| Retention | User choice: keep the last 7, 30 or 90 days, or forever. Ratings are always kept. |
+| Retention | User choice: keep the last 7, 30 or 90 days, or forever. |
 | Credentials | Keychain on Apple devices, Android Keystore on Android. |
 | PDF export | Kept as an export option, saved to Downloads by default (see platform notes). |
 | Languages | A main language plus an optional second language. Second-language stories are mixed into the issue with a small language tag, not put in a section of their own. |
@@ -51,7 +51,7 @@ Each app has its own code for everything: service clients, storage, dedup, ranki
 - Every rule has a test case in `spec/fixtures/`: feeds in, expected issue out. Both apps' CI runs every case, and a change can't merge unless both pass.
 - A behaviour change starts as a new or changed test case, then both apps are updated.
 - Behaviour is fully predictable: a fixed tie-break order, fixed rounding, and the 4:00 boundary tested across time zones and daylight-saving changes.
-- Learning has test cases too: a sequence of ratings in, expected weights out, within a small tolerance.
+- Learning (v1.1) has test cases too: a sequence of ratings in, expected weights out, within a small tolerance.
 - Data the apps share is a file, never code: model description files, cut-offs, topic vectors.
 
 **What `tools/` covers:**
@@ -59,7 +59,7 @@ Each app has its own code for everything: service clients, storage, dedup, ranki
 2. **Tuning "same story" matching.** Build labelled story pairs from real feeds (same story, related, unrelated, English–Español), then set each model's cut-offs. The same run confirms bge-small-en-v1.5 beats all-MiniLM-L6-v2 before it becomes Light.
 3. **Topic vectors.** One reference vector per topic for each model, shipped with the model.
 4. **Test cases.** Run the original `daily.py` on saved feed snapshots and record its picks for the Rules picker. Add cases for link cleanup, near-duplicates, "no repeats except Update", issue length and per-topic limits, plus reference model outputs so each app's ONNX setup can be checked.
-5. **Offline replay.** Replay a month of saved feeds with simulated ratings to tune the weights (source weight, how fast older stories lose priority, variety, surprise picks) and check that learning settles.
+5. **Offline replay.** Replay a month of saved feeds to tune the weights (source weight, how fast older stories lose priority, variety, surprise picks). For v1.1, add simulated ratings and check that learning settles.
 6. **Test servers.** A Docker setup with FreshRSS, Miniflux, Readeck, Wallabag and Karakeep filled with sample data, so the apps can be tested against real APIs without touching real accounts.
 
 The original Python app is not run on the device. A Python engine on the device was ruled out: ONNX Runtime has no Python package for iOS or Android, and each app would carry about 20 MB of Python runtime.
@@ -135,7 +135,7 @@ The Python version's separate second-language section (`REGIONAL_*`) is gone. It
          − age penalty
          + topic preference (favourite > included)
          + "always show" boost
-         + learned adjustment (capped)
+         + learned adjustment (v1.1, only when learning is on; capped)
    ```
 7. **Select.**
    - Apply per-topic limits.
@@ -182,34 +182,19 @@ Each model ships with a small description file: id, dimensions, similarity cut-o
 
 **Switching models.** The model screen must state these costs before the user confirms (Settings › Picker & model, and Pick your own model):
 1. **Stored articles are re-read.** Vectors from different models can't be compared, so every stored article is embedded again: a few hundred articles, under a minute, once.
-2. **Learning is rebuilt from the saved ratings.** Ratings are kept, but picks may shift for a few days while it re-learns.
-3. **"Same story" grouping changes a little,** because each model has its own cut-offs.
+2. **"Same story" grouping changes a little,** because each model has its own cut-offs.
 
-### Feedback and learning (v1)
+### Reading history and feedback (v1)
 
-**Events, always recorded, in both modes:**
-- like and dislike
-- more like this and less like this
-- mute source and mute topic
-- opened, read time and finished
-- saved to read-later
-- skipped (shown, scrolled past, not opened)
+**Recorded on the device, in both modes:** which stories were shown, opened and finished, and which were saved to read-later. No repeats, past issues and write-back depend on this. It never changes the ranking.
 
-Each rated article keeps its title and opening, so the learning can be rebuilt after a model switch or a clean-up.
+**Controls that act directly, with no learning:**
+- mute source and mute topic, which add a "Never show" rule;
+- save to read-later;
+- "Not the same story", which keeps that pair from being grouped again;
+- "Why was this picked?", which explains each story's place in the issue.
 
-**What learns:**
-- **Rules mode:** like/dislike counts per source, topic and keyword, as NewsBlur's trainer does. No model.
-- **Smart mode:**
-  - an interest vector: articles you liked minus articles you disliked;
-  - plus a small model trained on the embedding (cut to 128 dimensions), source, topic, group size and age. It is written in plain Kotlin or Swift and trains in milliseconds.
-- **Cold start:** use the plain formula, and blend in the learned score as ratings build up.
-
-**Guardrails:**
-- a cap on how much learning can move the score;
-- exploration slots;
-- a "Why was this picked?" line on each story;
-- "Reset what it learned" in settings;
-- a switch for learning, on by default.
+Like, dislike and learning come in v1.1 (see "After v1").
 
 ### Preferences (onboarding, then Settings)
 
@@ -227,7 +212,7 @@ Onboarding is 8 steps, one decision each:
 ### Storage and housekeeping
 
 - Keep articles, images and past issues for **7, 30 or 90 days, or forever**. Proposed default: 30. Clean up on launch and in background tasks.
-- Ratings and their article snippets are never removed by clean-up. Only "Reset what it learned" removes them.
+- Clean-up keeps the "already shown" mark of a removed article, so the story doesn't come back.
 - Show the storage used in settings.
 
 ### PDF export
@@ -255,7 +240,7 @@ Page-size presets come from the Python version's screen list (6", 6.8", 7", 8", 
   - Today, top of the issue
   - Today, further down (tech in brief with a second-language story mixed in, read-later, long read, caught up)
   - Same-story sheet: other sources, near-copies hidden, "Not the same story", "Follow this story"
-  - Article reader with Like / Not for me / More like this / Save, and a menu with Fewer like this, Mute topic, Mute source, Why was this picked?
+  - Article reader with Save, and a menu with Mute topic, Mute source, Why was this picked?
   - Past issues
 - Setup: the 8 steps under Preferences. The model-switching costs appear in Settings › Picker & model, where a switch can happen, not during setup.
 - Settings: a home list in three groups, each row showing its current value and opening its own page:
@@ -263,21 +248,49 @@ Page-size presets come from the Python version's screen list (6", 6.8", 7", 8", 
   - Picking: Picker & model, then Pick your own model (one combined list, English only and Multilingual)
   - Sources & data: Connected services (sync status and the write-back switch for each service), Storage (space used, how long to keep), PDF export (folder, page size)
 - Android: Today (Material 3 navigation bar and cards, same type and colours)
-- macOS: Today in three columns (sidebar, story list, reader with a feedback toolbar)
+- macOS: Today in three columns (sidebar, story list, reader with a toolbar)
 
 "Not the same story" on the same-story sheet is feedback for the dedup step: that pair is never grouped again.
 
 ## Milestones
 
 1. **Spec and test harness.** In `tools/`: turn `pick_top`, `pick_full`, `tech_brief` and `regional`'s output on saved feeds into test cases, and set up the Docker test servers. In each app: a test runner for `fixtures/`, wired into CI.
-2. **Core, in both apps.** Sources, normalising, full text, dedup L0–L1, the Rules picker, the event log, the Rules-mode learner, storage and retention. A feature is done when both apps pass its test cases.
+2. **Core, in both apps.** Sources, normalising, full text, dedup L0–L1, the Rules picker, the reading history, storage and retention. A feature is done when both apps pass its test cases.
 3. **Apps.** Onboarding, Today, reader, same-story sheet, past issues, settings, write-back, PDF export. iOS and Android first, then macOS.
-4. **Smart mode.** ONNX Runtime benchmark on real devices, the model catalogue and download, L2 dedup, topic labels, the Smart learner, the model-switch flow.
+4. **Smart mode.** ONNX Runtime benchmark on real devices, the model catalogue and download, L2 dedup, topic labels, the model-switch flow.
 5. **Hardening.** Older devices and the fallback path, offline, accessibility (Dynamic Type, TalkBack/VoiceOver, contrast), the release pipeline (signed APK, Mac download, sideload `.ipa`, checksums, attestations), the in-app update check, Instapaper app review.
 
 ## After v1
 
-### v1.1: social sources
+### v1.1: like, dislike and learning (opt-in)
+
+A "Learn from my ratings" switch in Settings › Picker & model, **off by default**. While it is off, the rating buttons are hidden and nothing is learned.
+
+**Signals, when it is on:**
+- like and dislike;
+- more like this and fewer like this;
+- opened, read time and finished;
+- saved to read-later;
+- skipped (shown, scrolled past, not opened).
+
+Each rated article keeps its title and opening, so the learning can be rebuilt after a model switch or a clean-up. Clean-up never removes ratings; only "Reset what it learned" does.
+
+**What learns:**
+- **Rules mode:** like/dislike counts per source, topic and keyword, as NewsBlur's trainer does. No model.
+- **Smart mode:**
+  - an interest vector: articles you liked minus articles you disliked;
+  - plus a small model trained on the embedding (cut to 128 dimensions), source, topic, group size and age. It is written in plain Kotlin or Swift and trains in milliseconds.
+- **Cold start:** use the plain formula, and blend in the learned score as ratings build up.
+
+**Guardrails:**
+- a cap on how much learning can move the score;
+- the exploration slots from v1;
+- "Why was this picked?" also names what was learned;
+- "Reset what it learned" in settings.
+
+**Switching models** gains one more cost on the model screen when learning is on: learning is rebuilt from the saved ratings, so picks may shift for a few days.
+
+### v1.2: social sources
 
 Native clients for networks with open APIs, in both apps:
 
@@ -297,9 +310,9 @@ How social items fit the issue:
 
 **Reddit is not getting a native client.** Since November 2025 new Reddit API apps need Reddit's approval, new requests closed on 31 October 2026, and the remaining public access ends in March 2027. Subreddits can still be followed through the feed service's RSS, for as long as Reddit serves it. X is left out: its API is paid.
 
-### v1.2: sync and widget
+### v1.3: sync and widget
 
-- Sync between devices (settings, ratings, read state)
+- Sync between devices (settings, read state, and ratings where learning is on)
 - Home-screen widget with the top 3 headlines
 
 ### v2: Windows and Linux
@@ -327,5 +340,5 @@ To keep this cheap, the Android app's `core`, `data` and `ml` modules are plain 
 | Older or low-memory devices | Rules picker as automatic fallback; the small Light model |
 | The two apps drift apart | `spec/` is the source of truth and both CIs must pass it; behaviour changes start as test cases; fixed tie-breaks, rounding and time-zone tests |
 | Twice the logic code to write and maintain | Keep the logic small and well covered by test cases; land each feature in both apps in the same milestone |
-| Learning narrows the picks into a bubble | Cap, exploration slots, reset, "Why was this picked?" |
+| Learning narrows the picks into a bubble (v1.1) | Off by default, cap, exploration slots, reset, "Why was this picked?" |
 | Licences | Borrow code only from permissively licensed projects (FeedFlow Apache-2.0, NewsBlur, NetNewsWire, Kite MIT). GPL or AGPL code (Read You, Readrops, Capy Reader, Folo) would change this app's licence. |
