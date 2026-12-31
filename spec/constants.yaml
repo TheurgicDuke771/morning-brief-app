@@ -40,10 +40,32 @@ topics:                        # draft list; labels come from spec/strings
   - culture
   - sport
 
-junk_patterns:                 # default "never show" words, from morning-brief's JUNK
-  - deals
+# Default "never show" words: whole words in a title, in any letter case. The user can edit them.
+# "deals", "sale" and puzzle names are left out on purpose: they also appear in real news.
+never_show_words:
+  - coupon
   - coupons
+  - promo code
   - promo codes
   - sponsored
-  - puzzles
+  - horoscope
   - horoscopes
+  - discount
+  - discounts
+  - lowest price
+  - gift guide
+  - gift guides
+  - giveaway
+  - giveaways
+
+# Titles that read like an ad, where no single word gives it away. Not editable; there is one
+# switch for all of them. Matched anywhere in the title, in any letter case. Use only syntax that
+# Swift, Java and Python treat the same: no \w, \s, \d or named groups.
+ad_patterns:
+  - '\b(best|top|hottest|today[''’]s|daily|weekend|black friday|cyber monday|prime day) ((?!trade|peace|arms|climate|tax)[a-z0-9-]+ )?deals\b'
+  - '\bdeals? of the (day|week|month)\b'
+  - '[0-9] ?(%|percent|per cent) off\b(?! [a-z]+ (peak|high|highs|record)\b)'
+  - '[$£€₹] ?[0-9][0-9.,]* off\b'
+  - '(^|[:|] )save (up to )?[$£€₹] ?[0-9]'
+  - '(^|[:|] )save (up to )?[0-9]+ ?%'
+  - '\b(for|now) (just|only) [$£€₹] ?[0-9]'

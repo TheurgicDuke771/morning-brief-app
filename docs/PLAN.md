@@ -61,7 +61,7 @@ Each app has its own code for everything: service clients, storage, dedup, ranki
 **What `tools/` covers:**
 1. **Preparing the models.** Convert each model to ONNX, shrink it (int8, or int4 for EmbeddingGemma 2), check it still matches the original, write its description file, upload it to the download host, and produce the credits for About & privacy.
 2. **Tuning "same story" matching.** Build labelled story pairs from real feeds (same story, related, unrelated, English–Español), then set each model's cut-offs. The same run confirms bge-small-en-v1.5 beats all-MiniLM-L6-v2 before it becomes Light.
-3. **Topic vectors.** One reference vector per topic for each model, shipped with the model.
+3. **Topic and ad vectors.** One reference vector per topic for each model, and reference vectors for ads and for news, shipped with the model.
 4. **Test cases.** Run the original `daily.py`'s rules on made-up feeds and record its picks for the Rules picker. Real feeds stay out of the repo, because they show what someone reads. Add cases for link cleanup, near-duplicates, "no repeats except Update", issue length and per-topic limits, plus reference model outputs so each app's ONNX setup can be checked.
 5. **Offline replay.** Replay a month of saved feeds to tune the weights (source weight, how fast older stories lose priority, variety, surprise picks). For v1.1, add simulated ratings and check that learning settles.
 6. **Test servers.** A Docker setup with FreshRSS, Miniflux, Readeck, Wallabag and Karakeep filled with sample data, so the apps can be tested against real APIs without touching real accounts.
@@ -132,6 +132,9 @@ The Python version's separate second-language section (`REGIONAL_*`) is gone. It
    - Rules mode: the feed's category plus keyword lists.
    - Opinion pieces: link patterns such as `/opinion/` and feed categories.
 5. **Filters.** "Never show" removes the article (word, source or topic). "Show less" penalises it.
+   - **Ads, in both modes:** titles with a default "Never show" word (`never_show_words`), or that read like an ad, such as "$20 off" or "Save 30%" (`ad_patterns`). One "Hide ads" switch, on by default, controls the patterns.
+   - **Ads, in Smart mode as well:** compare the embedding with reference examples of ads and of news, to catch ads the rules miss. The cut-off is set per model and tested so that real news is kept: a missed ad costs less than a missing story.
+   - Puzzles are not filtered by default. A user can add "Wordle" or "crossword" to "Never show".
 6. **Score:**
    ```
    score = source weight
@@ -182,7 +185,7 @@ bge-small-en-v1.5 is MIT. EmbeddingGemma 2 is Apache-2.0 (since its October 2026
 
 Each extra model costs testing time and storage on our model host, not code: they all go through the same Embedder interface. potion-base-8M is the exception and needs its own small Embedder (look up and average token vectors). The same switching costs apply and are restated on this screen. Letting users load any model by Hugging Face ID is left out of v1: the file format, tokenizer and cut-offs would all be unknown.
 
-Each model ships with a small description file: id, dimensions, similarity cut-off for "same story", topic-match cut-off, languages. Models are downloaded by the app after install, over HTTPS from the model host, and each file is checked against the checksum in the model list. They are not bundled with the app. (Background Assets and Play Asset Delivery need the app stores, so they are not used.) Matching the same story across languages needs the Multilingual model. Without it, second-language stories still appear in the issue, but they are not grouped with their English counterparts.
+Each model ships with a small description file: id, dimensions, similarity cut-off for "same story", topic-match cut-off, ad cut-off, languages. Models are downloaded by the app after install, over HTTPS from the model host, and each file is checked against the checksum in the model list. They are not bundled with the app. (Background Assets and Play Asset Delivery need the app stores, so they are not used.) Matching the same story across languages needs the Multilingual model. Without it, second-language stories still appear in the issue, but they are not grouped with their English counterparts.
 
 **Switching models.** The model screen must state these costs before the user confirms (Settings › Picker & model, and Pick your own model):
 1. **Stored articles are re-read.** Vectors from different models can't be compared, so every stored article is embedded again: a few hundred articles, under a minute, once.
@@ -215,7 +218,7 @@ Setup is three screens. Everything on them except the feed source is prefilled, 
 | Setting | Default | Setup card |
 |---|---|---|
 | Read-later service | none | "Connect your read-later service" |
-| **Always show / Show less / Never show** for words, sources and topics | Never show: the `JUNK` list from the Python version (deals, coupons, puzzles, horoscopes, sponsored) | "Hide what you don't want" |
+| **Always show / Show less / Never show** for words, sources and topics | Never show: words that mark ads, plus horoscopes (`never_show_words`) | "Hide what you don't want" |
 | Reading time | 20 minutes | "How long is your morning?" (also sets when a new issue starts) |
 | When a new issue starts | 4:00 | (same card) |
 

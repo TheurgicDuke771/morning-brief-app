@@ -57,12 +57,20 @@
           }
         ],
         "never_show": [
-          "deals",
+          "coupon",
           "coupons",
+          "promo code",
           "promo codes",
           "sponsored",
-          "puzzles",
-          "horoscopes"
+          "horoscope",
+          "horoscopes",
+          "discount",
+          "discounts",
+          "lowest price",
+          "gift guide",
+          "gift guides",
+          "giveaway",
+          "giveaways"
         ],
         "top_stories": 6,
         "tech_brief": 5,
@@ -137,12 +145,20 @@
           }
         ],
         "never_show": [
-          "deals",
+          "coupon",
           "coupons",
+          "promo code",
           "promo codes",
           "sponsored",
-          "puzzles",
-          "horoscopes"
+          "horoscope",
+          "horoscopes",
+          "discount",
+          "discounts",
+          "lowest price",
+          "gift guide",
+          "gift guides",
+          "giveaway",
+          "giveaways"
         ],
         "top_stories": 6,
         "tech_brief": 5,
@@ -261,12 +277,20 @@
           }
         ],
         "never_show": [
-          "deals",
+          "coupon",
           "coupons",
+          "promo code",
           "promo codes",
           "sponsored",
-          "puzzles",
-          "horoscopes"
+          "horoscope",
+          "horoscopes",
+          "discount",
+          "discounts",
+          "lowest price",
+          "gift guide",
+          "gift guides",
+          "giveaway",
+          "giveaways"
         ],
         "top_stories": 6,
         "tech_brief": 5,
@@ -289,7 +313,7 @@
         },
         {
           "id": "junk",
-          "title": "Best DEALS this week",
+          "title": "COUPONS for every kitchen",
           "text": "Kettles and lamps. Kettles and lamps. Kettles and lamps. Kettles and lamps. ",
           "feed": "Harbour Times",
           "category": "News",
@@ -298,7 +322,7 @@
         },
         {
           "id": "part-word",
-          "title": "Dealsbury fair",
+          "title": "Couponsbury fair",
           "text": "A village fair. A village fair. A village fair. A village fair. ",
           "feed": "Harbour Times",
           "category": "News",
@@ -398,12 +422,20 @@
           }
         ],
         "never_show": [
-          "deals",
+          "coupon",
           "coupons",
+          "promo code",
           "promo codes",
           "sponsored",
-          "puzzles",
-          "horoscopes"
+          "horoscope",
+          "horoscopes",
+          "discount",
+          "discounts",
+          "lowest price",
+          "gift guide",
+          "gift guides",
+          "giveaway",
+          "giveaways"
         ],
         "top_stories": 6,
         "tech_brief": 5,
@@ -503,12 +535,20 @@
           }
         ],
         "never_show": [
-          "deals",
+          "coupon",
           "coupons",
+          "promo code",
           "promo codes",
           "sponsored",
-          "puzzles",
-          "horoscopes"
+          "horoscope",
+          "horoscopes",
+          "discount",
+          "discounts",
+          "lowest price",
+          "gift guide",
+          "gift guides",
+          "giveaway",
+          "giveaways"
         ],
         "top_stories": 6,
         "tech_brief": 5,
@@ -608,12 +648,20 @@
           }
         ],
         "never_show": [
-          "deals",
+          "coupon",
           "coupons",
+          "promo code",
           "promo codes",
           "sponsored",
-          "puzzles",
-          "horoscopes"
+          "horoscope",
+          "horoscopes",
+          "discount",
+          "discounts",
+          "lowest price",
+          "gift guide",
+          "gift guides",
+          "giveaway",
+          "giveaways"
         ],
         "top_stories": 6,
         "tech_brief": 5,
@@ -736,12 +784,20 @@
           }
         ],
         "never_show": [
-          "deals",
+          "coupon",
           "coupons",
+          "promo code",
           "promo codes",
           "sponsored",
-          "puzzles",
-          "horoscopes"
+          "horoscope",
+          "horoscopes",
+          "discount",
+          "discounts",
+          "lowest price",
+          "gift guide",
+          "gift guides",
+          "giveaway",
+          "giveaways"
         ],
         "top_stories": 6,
         "tech_brief": 5,
@@ -857,12 +913,20 @@
           }
         ],
         "never_show": [
-          "deals",
+          "coupon",
           "coupons",
+          "promo code",
           "promo codes",
           "sponsored",
-          "puzzles",
-          "horoscopes"
+          "horoscope",
+          "horoscopes",
+          "discount",
+          "discounts",
+          "lowest price",
+          "gift guide",
+          "gift guides",
+          "giveaway",
+          "giveaways"
         ],
         "top_stories": 6,
         "tech_brief": 5,
@@ -998,12 +1062,20 @@
           }
         ],
         "never_show": [
-          "deals",
+          "coupon",
           "coupons",
+          "promo code",
           "promo codes",
           "sponsored",
-          "puzzles",
-          "horoscopes"
+          "horoscope",
+          "horoscopes",
+          "discount",
+          "discounts",
+          "lowest price",
+          "gift guide",
+          "gift guides",
+          "giveaway",
+          "giveaways"
         ],
         "top_stories": 6,
         "tech_brief": 5,
@@ -1122,12 +1194,20 @@
           }
         ],
         "never_show": [
-          "deals",
+          "coupon",
           "coupons",
+          "promo code",
           "promo codes",
           "sponsored",
-          "puzzles",
-          "horoscopes"
+          "horoscope",
+          "horoscopes",
+          "discount",
+          "discounts",
+          "lowest price",
+          "gift guide",
+          "gift guides",
+          "giveaway",
+          "giveaways"
         ],
         "top_stories": 6,
         "tech_brief": 5,
@@ -1301,12 +1381,20 @@
           }
         ],
         "never_show": [
-          "deals",
+          "coupon",
           "coupons",
+          "promo code",
           "promo codes",
           "sponsored",
-          "puzzles",
-          "horoscopes"
+          "horoscope",
+          "horoscopes",
+          "discount",
+          "discounts",
+          "lowest price",
+          "gift guide",
+          "gift guides",
+          "giveaway",
+          "giveaways"
         ],
         "top_stories": 6,
         "tech_brief": 5,
@@ -1485,12 +1573,20 @@
           }
         ],
         "never_show": [
-          "deals",
+          "coupon",
           "coupons",
+          "promo code",
           "promo codes",
           "sponsored",
-          "puzzles",
-          "horoscopes"
+          "horoscope",
+          "horoscopes",
+          "discount",
+          "discounts",
+          "lowest price",
+          "gift guide",
+          "gift guides",
+          "giveaway",
+          "giveaways"
         ],
         "top_stories": 6,
         "tech_brief": 5,
