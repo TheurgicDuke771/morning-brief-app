@@ -100,6 +100,12 @@
   platforms: [apple, android]
   status: {apple: planned, android: planned}
 
+- id: F-017
+  name: Rules picker (the original morning-brief's picking rules)
+  fixtures: [rules/*]
+  platforms: [apple, android]
+  status: {apple: planned, android: planned}
+
 - id: F-101
   name: Mac three-column layout
   fixtures: []

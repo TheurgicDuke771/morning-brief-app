@@ -1,6 +1,6 @@
 # Reference copy of morning-brief
 
-`morning-brief/` is an unmodified copy of the original Python project, used to build the shared test cases for the Rules picker (`mb fixtures daily`, milestone 1). It is never shipped and never imported by `mbtools` directly at build time.
+`morning-brief/` is an unmodified copy of the original Python project, used to build the shared test cases for the Rules picker (`mb fixtures`, through `mbtools/reference.py`). It is never shipped.
 
 | | |
 |---|---|
