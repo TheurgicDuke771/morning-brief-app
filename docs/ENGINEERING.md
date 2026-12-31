@@ -164,7 +164,7 @@ All of these run in a pre-commit hook and in CI. Warnings fail CI.
 | Service clients | each client against the Docker test servers | every PR that touches `data` |
 | Model checks | each model's ONNX output against the Python reference, cosine at least 0.999 | nightly, and on any model or runtime change |
 | UI snapshots | key screens: light and dark, largest Dynamic Type or font scale | every PR that touches `ui` |
-| UI smoke test | setup, then build an issue, read, rate, export a PDF | nightly on a simulator and an emulator, and before each release |
+| UI smoke test | setup, then build an issue, read, save, export a PDF | nightly on a simulator and an emulator, and before each release |
 | Differential | random inputs through both apps' logic | nightly |
 
 Service clients and Docker: GitHub's macOS runners don't offer Docker. So:

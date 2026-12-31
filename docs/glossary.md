@@ -23,6 +23,6 @@ The names both apps use for the same thing. When you add or rename a module, typ
 | `IssueBuilder.build` | turns candidates, settings, learned state and the time into an `Issue` | F-008 |
 | `Deduper.group` | builds story groups (L0 to L2) | F-002 to F-004 |
 | `Scorer.score` | the score formula | F-005 |
-| `Learner.update` | updates learned state from ratings | F-011, F-012 |
+| `Learner.update` | updates learned state from ratings (v1.1) | F-011, F-012 |
 | `Embedder` | turns text into a vector; one per model | PLAN, "Pickers and models" |
 | `Picker` | `RulesPicker` or `EmbeddingPicker` | PLAN, "Pickers and models" |

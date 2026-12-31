@@ -2,7 +2,7 @@
 
 A daily, finite news issue built on your own device from your own feeds and read-later list. Native apps for iPhone, Mac and Android.
 
-The app gathers stories from your feed service (FreshRSS, Miniflux, Inoreader, Feedbin or plain RSS) and your read-later service (Readeck, Wallabag, Karakeep, Instapaper, Raindrop.io). It removes duplicates, including the same story in two languages. It then picks a short issue, either with rules or with a small embedding model that runs on the device and learns from your ratings.
+The app gathers stories from your feed service (FreshRSS, Miniflux, Inoreader, Feedbin or plain RSS) and your read-later service (Readeck, Wallabag, Karakeep, Instapaper, Raindrop.io). It removes duplicates, including the same story in two languages. It then picks a short issue, either with rules or with a small embedding model that runs on the device.
 
 There's no server, no account and no analytics. Every word shown comes from the source: nothing is generated.
 
