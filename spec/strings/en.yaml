@@ -2,3 +2,13 @@ app.name:
   en: Morning Brief
 model_switch.title:
   en: Before you switch model
+article_font.title:
+  en: Article font
+article_font.paper:
+  en: Paper
+article_font.paper.description:
+  en: The newspaper look
+article_font.system:
+  en: System
+article_font.system.description:
+  en: Your device's own font

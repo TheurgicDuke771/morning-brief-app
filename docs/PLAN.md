@@ -21,6 +21,7 @@ Native iOS, macOS and Android apps built from [morning-brief](https://github.com
 | Home-screen widget (top 3 headlines) | After v1. |
 | "On the nightstand" books box (Kavita) | Dropped for now. Can come back after v1. |
 | Platform design style | Native chrome on each platform: Liquid Glass on iOS and macOS (required when building with Xcode 27), Material 3 Expressive on Android. The content keeps the paper's own look on every platform: masthead, headline and body fonts, paper and ink colours. Material You dynamic colour is off. |
+| Article font | **Paper** (default) or **System**. See "Article font". |
 | Model runtime | ONNX Runtime on all three platforms. Every model on the lists ships as ONNX (int8 or int4). |
 | Edition boundary | A new day's issue starts at 4:00 local time, changeable in settings. |
 | Custom models | Only the curated list. No free-form Hugging Face model ID in v1. |
@@ -224,6 +225,21 @@ Setup is three screens. Everything on them except the feed source is prefilled, 
 - Clean-up keeps the "already shown" mark of a removed article, so the story doesn't come back.
 - Show the storage used in settings.
 
+### Article font
+
+A setting for the text of the issue and the reader:
+
+| | Headlines | Body and labels |
+|---|---|---|
+| **Paper** (default) | Playfair Display | Source Serif 4, Libre Franklin |
+| **System**, Apple | New York | San Francisco |
+| **System**, Android | the device's default font, including one the user or phone maker has set | same |
+
+- **The masthead always keeps its own font** (UnifrakturCook): it's the paper's logo.
+- **Text size** follows Dynamic Type on Apple and the font size setting on Android, with either choice.
+- **Missing characters:** the Paper fonts don't cover every script. Where one lacks a character, the platform's own font fills in.
+- **PDF export** uses the same choice.
+
 ### PDF export
 
 Page-size presets come from the Python version's screen list (6", 6.8", 7", 8", 10.2", 10.3", 11.8" readers) or a custom size in mm. The layout is built as HTML and printed to PDF (WKWebView `createPDF` on Apple, `PrintDocumentAdapter` / `PdfDocument` on Android).
@@ -253,7 +269,7 @@ Page-size presets come from the Python version's screen list (6", 6.8", 7", 8", 
   - Past issues
 - Setup: the three screens under Preferences, then setup cards in the first issues. The model-switching costs appear in Settings › Picker & model, where a switch can happen, not during setup.
 - Settings: a home list in three groups, each row showing its current value and opening its own page:
-  - Your issue: Issue (reading time, when a new issue starts), Topics & languages, Always / never show
+  - Your issue: Issue (reading time, when a new issue starts, article font), Topics & languages, Always / never show
   - Picking: Picker & model, then Pick your own model (one combined list, English only and Multilingual)
   - Sources & data: Connected services (sync status and the write-back switch for each service), Storage (space used, how long to keep), PDF export (folder, page size)
 - Android: Today (Material 3 navigation bar and cards, same type and colours)
