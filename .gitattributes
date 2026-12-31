@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jar binary
+gradlew text eol=lf
+*.bat text eol=crlf
+# Generated files: collapsed in GitHub diffs
+apple/BriefCore/Sources/BriefCore/Generated/** linguist-generated=true
+android/core/src/main/kotlin/**/generated/** linguist-generated=true

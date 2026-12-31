@@ -1,0 +1,46 @@
+# macOS
+.DS_Store
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Apple
+apple/**/.build/
+apple/**/.swiftpm/
+apple/**/DerivedData/
+apple/**/xcuserdata/
+*.xcuserstate
+
+# Android / Gradle
+android/.gradle/
+android/**/build/
+android/local.properties
+android/.kotlin/
+*.apk
+*.aab
+
+# Python
+tools/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Models and large data, never committed
+*.onnx
+*.onnx.data
+tools/.cache/
+
+# Secrets: signing keys never live in the repo
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+*.key
+minisign.key
+.env
