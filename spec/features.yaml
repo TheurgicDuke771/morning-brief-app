@@ -106,6 +106,12 @@
   platforms: [apple, android]
   status: {apple: planned, android: planned}
 
+- id: F-018
+  name: Ad filter by title (never-show words and ad patterns)
+  fixtures: [ads/*]
+  platforms: [apple, android]
+  status: {apple: planned, android: planned}
+
 - id: F-101
   name: Mac three-column layout
   fixtures: []

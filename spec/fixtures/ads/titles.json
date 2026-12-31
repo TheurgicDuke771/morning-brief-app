@@ -1,0 +1,326 @@
+[
+  {
+    "name": "Headphones: the best deals this week",
+    "input": {
+      "title": "Headphones: the best deals this week"
+    },
+    "expected": {
+      "ad": true
+    }
+  },
+  {
+    "name": "Best TV deals for spring",
+    "input": {
+      "title": "Best TV deals for spring"
+    },
+    "expected": {
+      "ad": true
+    }
+  },
+  {
+    "name": "Today's deals",
+    "input": {
+      "title": "Today's deals"
+    },
+    "expected": {
+      "ad": true
+    }
+  },
+  {
+    "name": "Today\u2019s deals on lamps",
+    "input": {
+      "title": "Today\u2019s deals on lamps"
+    },
+    "expected": {
+      "ad": true
+    }
+  },
+  {
+    "name": "Black Friday deals start early",
+    "input": {
+      "title": "Black Friday deals start early"
+    },
+    "expected": {
+      "ad": true
+    }
+  },
+  {
+    "name": "Deal of the Day: a kettle",
+    "input": {
+      "title": "Deal of the Day: a kettle"
+    },
+    "expected": {
+      "ad": true
+    }
+  },
+  {
+    "name": "Get this COUPON before midnight",
+    "input": {
+      "title": "Get this COUPON before midnight"
+    },
+    "expected": {
+      "ad": true
+    }
+  },
+  {
+    "name": "Sponsored: a lamp for every room",
+    "input": {
+      "title": "Sponsored: a lamp for every room"
+    },
+    "expected": {
+      "ad": true
+    }
+  },
+  {
+    "name": "Kettle drops to its lowest price",
+    "input": {
+      "title": "Kettle drops to its lowest price"
+    },
+    "expected": {
+      "ad": true
+    }
+  },
+  {
+    "name": "The gift guide for gardeners",
+    "input": {
+      "title": "The gift guide for gardeners"
+    },
+    "expected": {
+      "ad": true
+    }
+  },
+  {
+    "name": "This laptop is 30% off today",
+    "input": {
+      "title": "This laptop is 30% off today"
+    },
+    "expected": {
+      "ad": true
+    }
+  },
+  {
+    "name": "Take 15 percent off garden chairs",
+    "input": {
+      "title": "Take 15 percent off garden chairs"
+    },
+    "expected": {
+      "ad": true
+    }
+  },
+  {
+    "name": "The Lumen 4 phone is $120 off",
+    "input": {
+      "title": "The Lumen 4 phone is $120 off"
+    },
+    "expected": {
+      "ad": true
+    }
+  },
+  {
+    "name": "Get \u00a31,200.50 off a sofa",
+    "input": {
+      "title": "Get \u00a31,200.50 off a sofa"
+    },
+    "expected": {
+      "ad": true
+    }
+  },
+  {
+    "name": "Tablet now \u20b95,000 off",
+    "input": {
+      "title": "Tablet now \u20b95,000 off"
+    },
+    "expected": {
+      "ad": true
+    }
+  },
+  {
+    "name": "Save $20 on headphones",
+    "input": {
+      "title": "Save $20 on headphones"
+    },
+    "expected": {
+      "ad": true
+    }
+  },
+  {
+    "name": "Weekend offer: save up to \u20ac50",
+    "input": {
+      "title": "Weekend offer: save up to \u20ac50"
+    },
+    "expected": {
+      "ad": true
+    }
+  },
+  {
+    "name": "Save 25% on a yearly plan",
+    "input": {
+      "title": "Save 25% on a yearly plan"
+    },
+    "expected": {
+      "ad": true
+    }
+  },
+  {
+    "name": "Two tickets for just \u00a39",
+    "input": {
+      "title": "Two tickets for just \u00a39"
+    },
+    "expected": {
+      "ad": true
+    }
+  },
+  {
+    "name": "The Lumen 4 is now only $199",
+    "input": {
+      "title": "The Lumen 4 is now only $199"
+    },
+    "expected": {
+      "ad": true
+    }
+  },
+  {
+    "name": "Velmora signs a trade deal with Astrin",
+    "input": {
+      "title": "Velmora signs a trade deal with Astrin"
+    },
+    "expected": {
+      "ad": false
+    }
+  },
+  {
+    "name": "Velmora signs new trade deals",
+    "input": {
+      "title": "Velmora signs new trade deals"
+    },
+    "expected": {
+      "ad": false
+    }
+  },
+  {
+    "name": "The best trade deals of the decade, ranked",
+    "input": {
+      "title": "The best trade deals of the decade, ranked"
+    },
+    "expected": {
+      "ad": false
+    }
+  },
+  {
+    "name": "Farmers want the best deal from the new treaty",
+    "input": {
+      "title": "Farmers want the best deal from the new treaty"
+    },
+    "expected": {
+      "ad": false
+    }
+  },
+  {
+    "name": "Clubs rush to finish transfer deals",
+    "input": {
+      "title": "Clubs rush to finish transfer deals"
+    },
+    "expected": {
+      "ad": false
+    }
+  },
+  {
+    "name": "House sales fall for a third month",
+    "input": {
+      "title": "House sales fall for a third month"
+    },
+    "expected": {
+      "ad": false
+    }
+  },
+  {
+    "name": "Harbour sale approved by the council",
+    "input": {
+      "title": "Harbour sale approved by the council"
+    },
+    "expected": {
+      "ad": false
+    }
+  },
+  {
+    "name": "Shares close 20% off their peak",
+    "input": {
+      "title": "Shares close 20% off their peak"
+    },
+    "expected": {
+      "ad": false
+    }
+  },
+  {
+    "name": "Exports rise 30% after the offshore wind boom",
+    "input": {
+      "title": "Exports rise 30% after the offshore wind boom"
+    },
+    "expected": {
+      "ad": false
+    }
+  },
+  {
+    "name": "Families could save \u00a3200 a year, report finds",
+    "input": {
+      "title": "Families could save \u00a3200 a year, report finds"
+    },
+    "expected": {
+      "ad": false
+    }
+  },
+  {
+    "name": "Volunteers save 40 seals after the storm",
+    "input": {
+      "title": "Volunteers save 40 seals after the storm"
+    },
+    "expected": {
+      "ad": false
+    }
+  },
+  {
+    "name": "Ferry fares rise to $12",
+    "input": {
+      "title": "Ferry fares rise to $12"
+    },
+    "expected": {
+      "ad": false
+    }
+  },
+  {
+    "name": "Only \u00a39 million left in the flood fund",
+    "input": {
+      "title": "Only \u00a39 million left in the flood fund"
+    },
+    "expected": {
+      "ad": false
+    }
+  },
+  {
+    "name": "Dealsbury opens its new library",
+    "input": {
+      "title": "Dealsbury opens its new library"
+    },
+    "expected": {
+      "ad": false
+    }
+  },
+  {
+    "name": "Crossword setter retires after 50 years",
+    "input": {
+      "title": "Crossword setter retires after 50 years"
+    },
+    "expected": {
+      "ad": false
+    }
+  },
+  {
+    "name": "Wordle changes its word list",
+    "input": {
+      "title": "Wordle changes its word list"
+    },
+    "expected": {
+      "ad": false
+    }
+  }
+]

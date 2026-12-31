@@ -36,5 +36,6 @@ public object SpecConstants {
 
     public val sortTieBreak: List<String> = listOf("score_desc", "published_desc", "id_asc")
     public val topics: List<String> = listOf("world", "regional", "politics", "business", "tech", "science", "health", "culture", "sport")
-    public val junkPatterns: List<String> = listOf("deals", "coupons", "promo codes", "sponsored", "puzzles", "horoscopes")
+    public val neverShowWords: List<String> = listOf("coupon", "coupons", "promo code", "promo codes", "sponsored", "horoscope", "horoscopes", "discount", "discounts", "lowest price", "gift guide", "gift guides", "giveaway", "giveaways")
+    public val adPatterns: List<String> = listOf("\\b(best|top|hottest|today['’]s|daily|weekend|black friday|cyber monday|prime day) ((?!trade|peace|arms|climate|tax)[a-z0-9-]+ )?deals\\b", "\\bdeals? of the (day|week|month)\\b", "[0-9] ?(%|percent|per cent) off\\b(?! [a-z]+ (peak|high|highs|record)\\b)", "[\$£€₹] ?[0-9][0-9.,]* off\\b", "(^|[:|] )save (up to )?[\$£€₹] ?[0-9]", "(^|[:|] )save (up to )?[0-9]+ ?%", "\\b(for|now) (just|only) [\$£€₹] ?[0-9]")
 }

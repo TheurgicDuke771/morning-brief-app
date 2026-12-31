@@ -38,7 +38,7 @@ def settings(**changes: Any) -> dict[str, Any]:
             {"feed": "Circuit Weekly", "limit": 2},
             {"feed": "Long Read Club", "limit": 1},
         ],
-        "never_show": constants["junk_patterns"],
+        "never_show": constants["never_show_words"],
         "top_stories": 6,
         "tech_brief": 5,
         "reading_minutes": issue["reading_minutes"],
@@ -119,8 +119,15 @@ def top_cases() -> dict[str, tuple[str, dict[str, Any]]]:
             given(
                 [
                     item("no-weight", "Garden Gate", "News", 1, "Roses early", "x" * 60),
-                    item("junk", ht, "News", 2, "Best DEALS this week", "Kettles and lamps. " * 4),
-                    item("part-word", ht, "News", 3, "Dealsbury fair", "A village fair. " * 4),
+                    item(
+                        "junk",
+                        ht,
+                        "News",
+                        2,
+                        "COUPONS for every kitchen",
+                        "Kettles and lamps. " * 4,
+                    ),
+                    item("part-word", ht, "News", 3, "Couponsbury fair", "A village fair. " * 4),
                     item("text-30", nw, "News", 4, "Too short", "y" * 30),
                     item("text-31", nw, "News", 5, "Long enough", "z" * 31),
                 ]

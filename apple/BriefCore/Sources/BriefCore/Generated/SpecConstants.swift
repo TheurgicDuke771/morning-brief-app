@@ -34,5 +34,6 @@ public enum SpecConstants {
 
     public static let sortTieBreak: [String] = ["score_desc", "published_desc", "id_asc"]
     public static let topics: [String] = ["world", "regional", "politics", "business", "tech", "science", "health", "culture", "sport"]
-    public static let junkPatterns: [String] = ["deals", "coupons", "promo codes", "sponsored", "puzzles", "horoscopes"]
+    public static let neverShowWords: [String] = ["coupon", "coupons", "promo code", "promo codes", "sponsored", "horoscope", "horoscopes", "discount", "discounts", "lowest price", "gift guide", "gift guides", "giveaway", "giveaways"]
+    public static let adPatterns: [String] = ["\\b(best|top|hottest|today['’]s|daily|weekend|black friday|cyber monday|prime day) ((?!trade|peace|arms|climate|tax)[a-z0-9-]+ )?deals\\b", "\\bdeals? of the (day|week|month)\\b", "[0-9] ?(%|percent|per cent) off\\b(?! [a-z]+ (peak|high|highs|record)\\b)", "[$£€₹] ?[0-9][0-9.,]* off\\b", "(^|[:|] )save (up to )?[$£€₹] ?[0-9]", "(^|[:|] )save (up to )?[0-9]+ ?%", "\\b(for|now) (just|only) [$£€₹] ?[0-9]"]
 }

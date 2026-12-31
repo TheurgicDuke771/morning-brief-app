@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from mbtools import FIXTURES, rules_cases
+from mbtools import FIXTURES, ads, rules_cases
 from mbtools.rng import take
 
 RNG_SEEDS = [("zero", 0), ("issue-date", 20261231), ("arbitrary", 1234567), ("max", (1 << 64) - 1)]
@@ -28,6 +28,7 @@ def render(cases: list[dict[str, Any]]) -> str:
 def outputs() -> dict[Path, str]:
     """Every generated test case file, as a path inside spec/fixtures, and its content."""
     files = {Path("rng/splitmix64.json"): render(rng_cases())}
+    files[Path("ads") / "titles.json"] = render(ads.cases())
     for name in rules_cases.FILES:
         files[Path("rules") / name] = render(rules_cases.build(name))
     return files

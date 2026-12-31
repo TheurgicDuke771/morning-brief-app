@@ -57,12 +57,20 @@
           }
         ],
         "never_show": [
-          "deals",
+          "coupon",
           "coupons",
+          "promo code",
           "promo codes",
           "sponsored",
-          "puzzles",
-          "horoscopes"
+          "horoscope",
+          "horoscopes",
+          "discount",
+          "discounts",
+          "lowest price",
+          "gift guide",
+          "gift guides",
+          "giveaway",
+          "giveaways"
         ],
         "top_stories": 6,
         "tech_brief": 5,
@@ -188,12 +196,20 @@
           }
         ],
         "never_show": [
-          "deals",
+          "coupon",
           "coupons",
+          "promo code",
           "promo codes",
           "sponsored",
-          "puzzles",
-          "horoscopes"
+          "horoscope",
+          "horoscopes",
+          "discount",
+          "discounts",
+          "lowest price",
+          "gift guide",
+          "gift guides",
+          "giveaway",
+          "giveaways"
         ],
         "top_stories": 6,
         "tech_brief": 5,
@@ -303,12 +319,20 @@
           }
         ],
         "never_show": [
-          "deals",
+          "coupon",
           "coupons",
+          "promo code",
           "promo codes",
           "sponsored",
-          "puzzles",
-          "horoscopes"
+          "horoscope",
+          "horoscopes",
+          "discount",
+          "discounts",
+          "lowest price",
+          "gift guide",
+          "gift guides",
+          "giveaway",
+          "giveaways"
         ],
         "top_stories": 6,
         "tech_brief": 5,
@@ -444,12 +468,20 @@
           }
         ],
         "never_show": [
-          "deals",
+          "coupon",
           "coupons",
+          "promo code",
           "promo codes",
           "sponsored",
-          "puzzles",
-          "horoscopes"
+          "horoscope",
+          "horoscopes",
+          "discount",
+          "discounts",
+          "lowest price",
+          "gift guide",
+          "gift guides",
+          "giveaway",
+          "giveaways"
         ],
         "top_stories": 6,
         "tech_brief": 5,
@@ -610,12 +642,20 @@
           }
         ],
         "never_show": [
-          "deals",
+          "coupon",
           "coupons",
+          "promo code",
           "promo codes",
           "sponsored",
-          "puzzles",
-          "horoscopes"
+          "horoscope",
+          "horoscopes",
+          "discount",
+          "discounts",
+          "lowest price",
+          "gift guide",
+          "gift guides",
+          "giveaway",
+          "giveaways"
         ],
         "top_stories": 6,
         "tech_brief": 5,
@@ -748,12 +788,20 @@
           }
         ],
         "never_show": [
-          "deals",
+          "coupon",
           "coupons",
+          "promo code",
           "promo codes",
           "sponsored",
-          "puzzles",
-          "horoscopes"
+          "horoscope",
+          "horoscopes",
+          "discount",
+          "discounts",
+          "lowest price",
+          "gift guide",
+          "gift guides",
+          "giveaway",
+          "giveaways"
         ],
         "top_stories": 6,
         "tech_brief": 5,
@@ -901,12 +949,20 @@
           }
         ],
         "never_show": [
-          "deals",
+          "coupon",
           "coupons",
+          "promo code",
           "promo codes",
           "sponsored",
-          "puzzles",
-          "horoscopes"
+          "horoscope",
+          "horoscopes",
+          "discount",
+          "discounts",
+          "lowest price",
+          "gift guide",
+          "gift guides",
+          "giveaway",
+          "giveaways"
         ],
         "top_stories": 6,
         "tech_brief": 5,
@@ -1025,12 +1081,20 @@
           }
         ],
         "never_show": [
-          "deals",
+          "coupon",
           "coupons",
+          "promo code",
           "promo codes",
           "sponsored",
-          "puzzles",
-          "horoscopes"
+          "horoscope",
+          "horoscopes",
+          "discount",
+          "discounts",
+          "lowest price",
+          "gift guide",
+          "gift guides",
+          "giveaway",
+          "giveaways"
         ],
         "top_stories": 6,
         "tech_brief": 5,
