@@ -193,7 +193,7 @@ The repo is public, so GitHub's standard runners, including macOS, are free. The
 
 **Merging:** `main` is protected by the ruleset in `.github/rulesets/main.json`:
 - changes reach `main` only through a pull request; no direct pushes, force pushes or deletion;
-- one approval from a code owner other than the author (`.github/CODEOWNERS` lists both maintainers), given after the last push, so new commits need a fresh approval;
+- review is requested from the code owners (`.github/CODEOWNERS` lists both maintainers), but an approval is not required to merge;
 - all review threads resolved;
 - `ci-ok` green on a branch that is up to date with `main`;
 - squash merge only, so history stays linear;
@@ -283,7 +283,7 @@ Release builds are signed only in CI, never on a laptop. The signing workflow ru
   - whether `spec/` changed;
   - whether the other platform needs the same change, and if so its issue link;
   - whether screenshots for UI changes are attached.
-- **Review:** every PR needs an approval from the other maintainer (see "Merging"). An automated code review on each PR is a useful extra pair of eyes, not a replacement.
+- **Review:** the other maintainer is asked to review every PR, but approval is optional (see "Merging"). Wait for their review on anything that changes behaviour, `spec/` or CI. An automated code review on each PR is a useful extra pair of eyes.
 - **Decision records:** each significant decision gets a short record in `docs/adr/`. Start with the decisions already in PLAN.md: two native apps, ONNX Runtime, no server, curated models only.
 
 ## Working with Claude in this repo
