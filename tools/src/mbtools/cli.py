@@ -6,12 +6,14 @@ from typing import Annotated
 
 import typer
 
-from mbtools import REPO, fixtures, spec
+from mbtools import REPO, fixtures, servers, spec
 from mbtools import codegen as generator
 
 app = typer.Typer(help="Morning Brief development tools.", no_args_is_help=True)
 spec_app = typer.Typer(help="Validate spec/.", no_args_is_help=True)
 app.add_typer(spec_app, name="spec")
+servers_app = typer.Typer(help="Docker test servers with made-up content.", no_args_is_help=True)
+app.add_typer(servers_app, name="servers")
 
 
 @spec_app.command("check")
@@ -31,6 +33,44 @@ def write_fixtures() -> None:
     for path in fixtures.write():
         typer.echo(f"updated: {path.relative_to(REPO)}")
     typer.echo("fixtures: up to date")
+
+
+@servers_app.command("up")
+def servers_up() -> None:
+    """Start the servers from scratch and fill them."""
+    try:
+        servers.up()
+    except servers.ServersError as e:
+        typer.echo(f"servers: {e}", err=True)
+        raise typer.Exit(1) from e
+    typer.echo(f"servers: ready. User {servers.USER}, password {servers.PASSWORD}")
+    for name, url in (
+        ("News sites", servers.SITE),
+        ("FreshRSS", servers.FRESHRSS),
+        ("Miniflux", servers.MINIFLUX),
+    ):
+        typer.echo(f"  {name}: {url}")
+
+
+@servers_app.command("check")
+def servers_check() -> None:
+    """Read every server through its API and compare with the made-up content."""
+    problems = servers.check()
+    for problem in problems:
+        typer.echo(f"servers: {problem}", err=True)
+    if problems:
+        raise typer.Exit(1)
+    typer.echo("servers: ok")
+
+
+@servers_app.command("down")
+def servers_down() -> None:
+    """Stop the servers and delete everything in them."""
+    try:
+        servers.down()
+    except servers.ServersError as e:
+        typer.echo(f"servers: {e}", err=True)
+        raise typer.Exit(1) from e
 
 
 @app.command()

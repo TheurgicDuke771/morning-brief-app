@@ -116,6 +116,7 @@ The Python version's separate second-language section (`REGIONAL_*`) is gone. It
 ### Processing pipeline
 
 1. **Ingest** from each source and normalise to one article record: id, source, feed category, link, title, author, published time, HTML, text and lead image.
+   - FreshRSS's API replaces `&`, `<` and `>` in titles with the look-alikes `＆`, `＜` and `＞`. The FreshRSS client changes them back, so the same title matches across services.
 2. **Full text.** Use the first of these that exists:
    - a read-later copy of the article;
    - the feed's full content;
