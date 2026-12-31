@@ -41,7 +41,7 @@ The rule: use the platform's own option where there is one. Where a choice isn't
 
 | Area | iPhone | Mac | Android | Windows (v2) | Linux (v2) | Development |
 |---|---|---|---|---|---|---|
-| Language | Swift 6.4 | Swift 6.4 | Kotlin 2.5 | Kotlin: reuses Android's code | Kotlin: reuses Android's code | Python 3.15 |
+| Language | Swift 6.4 | Swift 6.4 | Kotlin 2.5 | Kotlin: reuses Android's code | Kotlin: reuses Android's code | Python 3.13: the newest version every model tool supports |
 | Build tools | Xcode 27, Swift packages | Xcode 27, Swift packages | Android Studio, Gradle, JDK 25 (LTS); compiled code targets Java 17, so newer library calls that phones lack don't compile | Gradle, Compose Multiplatform | Gradle, Compose Multiplatform | uv: one tool for Python, libraries and the lock file |
 | Minimum OS | iOS 26: first with Liquid Glass, so no second design | macOS 26: same reason; also the last release for Intel Macs | Android 10 (API 29): saves PDFs to Downloads with no permission | decided in v2 | decided in v2 | NA |
 | UI | SwiftUI, Liquid Glass | SwiftUI, Liquid Glass, three columns | Jetpack Compose, Material 3 Expressive | Compose, styled like Fluent: WinUI 3 would mean a third copy of the logic | Compose, styled like GNOME: GTK would mean another copy of the logic | NA |
@@ -50,7 +50,7 @@ The rule: use the platform's own option where there is one. Where a choice isn't
 | Networking | URLSession | URLSession | OkHttp: `HttpURLConnection` is clumsy; OkHttp runs in the JVM modules too | OkHttp | OkHttp | NA |
 | JSON | Codable | Codable | kotlinx.serialization: Kotlin's own, checked at compile time | kotlinx.serialization | kotlinx.serialization | standard library |
 | Feeds and OPML | own parser on `XMLParser`: feed libraries differ on odd feeds; ours pass the same test cases | same as iPhone | own parser on the JDK's SAX parser: same reason | same as Android | same as Android | feed test cases |
-| Database | SwiftData | SwiftData | Room on Android's built-in SQLite | Room with a bundled SQLite: Windows has none to use | Room with a bundled SQLite: distributions differ | data model description in `spec/model/` |
+| Database | SwiftData | SwiftData | Room with Jetpack's bundled SQLite: the same version on every phone, and Google's recommendation | same as Android | same as Android | data model description in `spec/model/` |
 | Settings | UserDefaults | UserDefaults | DataStore | DataStore | DataStore | default values in `spec/` |
 | Credentials | Keychain | Keychain | Android Keystore | Credential Manager | Secret Service (libsecret) | NA |
 | Background work | `BGTaskScheduler` | `NSBackgroundActivityScheduler` | WorkManager | decided in v2 | decided in v2 | NA |
@@ -69,7 +69,7 @@ The rule: use the platform's own option where there is one. Where a choice isn't
 
 Packaging and updates are under [Releases](#releases-cd).
 
-**Python and the model tools.** ONNX Runtime had no Python 3.15 build when this was written (December 2026), and `onnxruntime-extensions` stopped at 3.13. Nothing uses them before milestone 4. If they still lag then, the `mb models` commands get their own uv project on an older Python, and the rest of `tools/` stays on 3.15.
+**Python stays on 3.13** until the model tools support something newer. In December 2026 `onnxruntime-extensions` had no build for a later version. Renovate is set not to propose one.
 
 ### Wiring: `AppContainer`
 
@@ -80,9 +80,9 @@ Each app has one `AppContainer`, created at launch. It builds the long-lived obj
 The two apps never open each other's database, so they share a description of the data ([spec/model/](../spec/model/README.md)), not a schema. See [ADR 0008](adr/0008-platform-storage.md).
 
 - **Apple, `BriefStore`:** SwiftData and UserDefaults. It is separate from `BriefData` because SwiftData exists only on Apple systems, and `BriefData` must build on Linux for the Docker tests. Article HTML uses `@Attribute(.externalStorage)`, which keeps it out of the database rows.
-- **Android, `:store`:** Room and DataStore. It is a Kotlin Multiplatform module with an Android part and a desktop part, because Room can use Android's built-in SQLite only from Android code. The entities and queries are common to both.
+- **Android, `:store`:** Room and DataStore. It is a Kotlin Multiplatform module with an Android part and a desktop part, because opening the database on Android needs Android code. The entities and queries are common to both.
 - **Migrations:** each app has its own (SwiftData versioned schemas, Room migrations), and every change to a stored type comes with a migration test.
-- **Android's SQLite version varies by phone.** Google recommends bundling SQLite for that reason; we use the built-in one to stay native and keep the app small. So `:store` tests also run on an Android 10 emulator, the oldest version we support.
+- **SQLite on Android is bundled** (`BundledSQLiteDriver`). The built-in version depends on the phone's Android version, so bugs could appear on some phones only. Bundling also means tests on a computer use the same SQLite as the phone. The cost is a slightly larger app, and SQLite fixes reach users through our releases.
 
 ### Localisation
 
