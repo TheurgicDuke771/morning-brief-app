@@ -1,6 +1,6 @@
 # Morning Brief app: plan
 
-Native iOS, macOS and Android apps built from [morning-brief](https://github.com/TheurgicDuke771/morning-brief). The Python version makes a newspaper-style PDF from FreshRSS and Readeck on a server. The app builds the same kind of daily issue on the device: it gathers stories from your feeds and read-later service, removes duplicates, and picks a short, finite issue using rules or a small on-device embedding model.
+Native iOS, iPadOS, macOS and Android apps built from [morning-brief](https://github.com/TheurgicDuke771/morning-brief). The Python version makes a newspaper-style PDF from FreshRSS and Readeck on a server. The app builds the same kind of daily issue on the device: it gathers stories from your feeds and read-later service, removes duplicates, and picks a short, finite issue using rules or a small on-device embedding model.
 
 ## Decisions so far
 
@@ -25,9 +25,9 @@ Native iOS, macOS and Android apps built from [morning-brief](https://github.com
 | Model runtime | ONNX Runtime on all three platforms. Every model on the lists ships as ONNX (int8 or int4). |
 | Edition boundary | A new day's issue starts at 4:00 local time, changeable in settings. |
 | Custom models | Only the curated list. No free-form Hugging Face model ID in v1. |
-| Code structure | Two fully native apps: Swift and SwiftUI for iOS and macOS, Kotlin and Jetpack Compose for Android. No shared runtime code. The shared test cases in `spec/fixtures/` are the spec both apps must pass (see "Repo layout and the shared spec"). |
+| Code structure | Two fully native apps: Swift and SwiftUI for iOS, iPadOS and macOS, Kotlin and Jetpack Compose for Android. No shared runtime code. The shared test cases in `spec/fixtures/` are the spec both apps must pass (see "Repo layout and the shared spec"). |
 | Licence and repo | Public repo, MIT licence (same as morning-brief). Dependencies and models must be permissively licensed; CI blocks GPL, AGPL, LGPL and unknown licences (see ENGINEERING.md). |
-| Distribution | Release files on GitHub, no app stores (no Apple or Google developer account): a signed APK for Android, a disk image (`.dmg`) for macOS (opened once with "Open Anyway"), and an `.ipa` for iPhone that users sideload with SideStore or AltStore. Every release has a checksum file and a build attestation. Details in ENGINEERING.md, "Releases". |
+| Distribution | Release files on GitHub, no app stores (no Apple or Google developer account): a signed APK for Android, a disk image (`.dmg`) for macOS (opened once with "Open Anyway"), and an `.ipa` for iPhone and iPad that users sideload with SideStore or AltStore. Every release has a checksum file and a build attestation. Details in ENGINEERING.md, "Releases". |
 | Where the issue is built | On the device. No server component: the existing Python morning-brief already covers the self-hosted server case. |
 
 The libraries and tools on each platform are in ENGINEERING.md, "Tech stack".
@@ -278,6 +278,7 @@ Page-size presets come from the Python version's screen list (6", 6.8", 7", 8", 
   - Sources & data: Connected services (sync status and the write-back switch for each service), Storage (space used, how long to keep), PDF export (folder, page size)
 - Android: Today (Material 3 navigation bar and cards, same type and colours)
 - macOS: Today in three columns (sidebar, story list, reader with a toolbar)
+- iPad: the same app as iPhone. It shows the Mac's three columns when the window is wide and the iPhone layout when it is narrow
 
 "Not the same story" on the same-story sheet is feedback for the dedup step: that pair is never grouped again.
 

@@ -113,7 +113,7 @@
   status: {apple: planned, android: planned}
 
 - id: F-101
-  name: Mac three-column layout
+  name: Mac and iPad three-column layout
   fixtures: []
   platforms: [apple]
   status: {apple: planned}
