@@ -129,7 +129,9 @@ Flags are local and decided at build time. There is no remote config, because th
 | `strings/en.yaml` | `Localizable.xcstrings` | `res/values/strings.xml` |
 | `fixtures/**/*.json` | bundled into BriefCore tests | bundled into core tests |
 
-Generators live in `tools/codegen/`. Generated files are committed. CI regenerates them and fails if anything differs.
+The generator is `tools/src/mbtools/codegen.py`; run it with `mb codegen`. Generated files are committed. CI regenerates them and fails if anything differs, including a hand edit. The string files are generated once the app projects exist.
+
+Names match in both languages: `issue.reading_minutes` becomes `SpecConstants.Issue.readingMinutes` in Swift and in Kotlin.
 
 ### How test cases run
 

@@ -7,6 +7,7 @@ from typing import Annotated
 import typer
 
 from mbtools import REPO, fixtures, spec
+from mbtools import codegen as generator
 
 app = typer.Typer(help="Morning Brief development tools.", no_args_is_help=True)
 spec_app = typer.Typer(help="Validate spec/.", no_args_is_help=True)
@@ -37,9 +38,18 @@ def codegen(
         bool, typer.Option("--check", help="Fail if anything would change.")
     ] = False,
 ) -> None:
-    """Generate Swift and Kotlin files from spec/ (constants, flags, strings)."""
-    # Generators arrive in milestone 1; until then there is nothing to generate.
-    typer.echo("codegen: nothing to generate yet")
+    """Generate Swift and Kotlin files from spec/ (constants and flags)."""
+    try:
+        paths = generator.stale() if check_only else generator.write()
+    except ValueError as e:
+        typer.echo(f"codegen: {e}", err=True)
+        raise typer.Exit(1) from e
+    for path in paths:
+        typer.echo(f"{'out of date' if check_only else 'updated'}: {path}", err=check_only)
+    if check_only and paths:
+        typer.echo("codegen: run `uv run mb codegen` in tools/ and commit the result", err=True)
+        raise typer.Exit(1)
+    typer.echo("codegen: up to date")
 
 
 @app.command()
